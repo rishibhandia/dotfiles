@@ -1,6 +1,7 @@
 ---
 name: update-codemaps
 description: Analyze the codebase structure and update architecture documentation. Generates token-lean codemaps for key areas.
+disable-model-invocation: true
 ---
 
 # Update Codemaps

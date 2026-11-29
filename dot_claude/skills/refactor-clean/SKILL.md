@@ -1,6 +1,7 @@
 ---
 name: refactor-clean
 description: Safely identify and remove dead code with test verification. Uses knip, depcheck, and ts-prune to find unused code.
+disable-model-invocation: true
 ---
 
 # Refactor Clean

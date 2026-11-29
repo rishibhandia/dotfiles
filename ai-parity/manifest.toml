@@ -303,12 +303,12 @@ mode = "copy"
 [[reviews]]
 name = "global-agents-contract"
 source = "dot_claude/CLAUDE.md"
-acknowledged_digest = "30b78877485d1a9c44f2bf0b2dfb7c9c059bac7f62831e8ed37499d36cfebbeb"
+acknowledged_digest = "910ac7055e893fa4cfc005ffc7855a3d0c9903fef7fa17d31a13562d243a97ff"
 
 [[reviews]]
 name = "verify-skill-adapter"
 source = "dot_claude/skills/verify"
-acknowledged_digest = "010643d0322f0d08c58d48542051f0176543b89e383ddbd5749c4ba20f23b1bb"
+acknowledged_digest = "f4332ebc64e0eb2f401fc2591cf64983cd8a81e9f68362008bfa17d055a3c88a"
 
 [[reviews]]
 name = "reviewer-agent-adapter"

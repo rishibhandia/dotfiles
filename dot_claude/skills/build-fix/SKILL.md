@@ -1,6 +1,7 @@
 ---
 name: build-fix
 description: Incrementally fix TypeScript and build errors with minimal changes. Focuses on getting the build green quickly without architectural changes.
+disable-model-invocation: true
 ---
 
 # Build Fix

@@ -1,6 +1,7 @@
 ---
 name: learn
 description: Extract reusable patterns from the current session. Identifies debugging techniques, workarounds, and project-specific knowledge.
+disable-model-invocation: true
 ---
 
 # Learn Command

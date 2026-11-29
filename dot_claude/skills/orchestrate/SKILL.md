@@ -1,6 +1,7 @@
 ---
 name: orchestrate
 description: Sequential agent workflow for complex tasks. Chains agents together with context handoff.
+disable-model-invocation: true
 ---
 
 # Orchestrate Command

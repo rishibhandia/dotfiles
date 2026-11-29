@@ -1,6 +1,7 @@
 ---
 name: verify
 description: Run comprehensive verification on current codebase state. Checks build, types, lint, tests, and git status.
+disable-model-invocation: true
 ---
 
 # Verification Command

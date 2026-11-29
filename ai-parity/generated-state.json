@@ -1,9 +1,9 @@
 {
   "format": "ai-parity-generated-state",
-  "generation_id": "5bc2fa65bd0385761057359e0cc1463d29bbcbf144a7365e398b2c750e8bf4f2",
+  "generation_id": "9d97f621eb30963e7213c5c54b6739f2dcf8ecce6a5d4e18b3991aa620234b86",
   "generator_inputs": {
     "engine_sha256": "ebebaf96041867bc701fa7491c93cf5ecaf7b54b1723272027e729e695678074",
-    "manifest_sha256": "9502ae28bfd76b6b2f8f71decfbadd59cb7d472c63ce24f0b5de257a63b6ab21",
+    "manifest_sha256": "f0b8506b434371dcc28c00439d3b9013a762b0f548618c611be811e4af0594d5",
     "schemas_sha256": "33b5c6cc4c6a44a35ddf1ee205308857c2b651920ae21d7e93184ae9d22ed728"
   },
   "generator_version": 3,
@@ -467,23 +467,23 @@
     "dot_agents/skills/rex-servers/SKILL.md": {
       "artifact": "rex-servers",
       "canonical": "ai-parity/shared/skills/rex-servers",
-      "canonical_digest": "4536d7f473256c5e1d3dd590adfd47c57cfb702d74779aaed2aeae422956d37e",
+      "canonical_digest": "4d3244c0d236e5940aeb82f879804460bfb2335e789f172919a74082a41b848e",
       "deployed_mode": 420,
-      "sha256": "2b851dd5ef757ae90e5573f18d17dd38bc12ed672eaa1b29d3b42ed576cd32a9",
+      "sha256": "8fd5502e88eb4ecb9b16610eb7b469269f2ac9a98e7e8c24d28e4b1e092f0564",
       "side": "codex",
       "source": "ai-parity/shared/skills/rex-servers/SKILL.md",
-      "source_digest": "e1bed27ee47ebb1061fcd8c4ad8d30291b1dde3602900151590b5d13c0ae8b9b",
+      "source_digest": "a69f3e6577eed1812d197d0cc98ee30cb0485523c5f40fc03181783f6f5fd088",
       "source_mode": 420
     },
     "dot_agents/skills/scientific-figures/SKILL.md": {
       "artifact": "scientific-figures",
       "canonical": "ai-parity/shared/skills/scientific-figures",
-      "canonical_digest": "28e0d6c7e6c6d3b54b9c600c6b84f377b2b5c43214d7a2ccbd751a8bc41e0047",
+      "canonical_digest": "12e52b609f0086e8ee3eef9d70670b4b62e80fb717a2980f5ac66dce4b66895e",
       "deployed_mode": 420,
-      "sha256": "39e9fdcc54c15b09af850e8438541e1403dd102676ea1820bfc5ee190236cf0e",
+      "sha256": "2395ee0efb02086cf9426da4dffa793739e83b83554cec0d56b10e5318dfd80b",
       "side": "codex",
       "source": "ai-parity/shared/skills/scientific-figures/SKILL.md",
-      "source_digest": "cd9df6a0517da3a434875aeaf159f7a781eb8a1e2095bdfa4706df16292a61f7",
+      "source_digest": "7d86f82b3d50fefab9eead828a2750f8bb0790fe8c21228b5bfb234562a0595e",
       "source_mode": 420
     },
     "dot_agents/skills/scientific-figures/agents/openai.yaml": {
@@ -497,7 +497,7 @@
     "dot_agents/skills/scientific-figures/prl-layout.md": {
       "artifact": "scientific-figures",
       "canonical": "ai-parity/shared/skills/scientific-figures",
-      "canonical_digest": "28e0d6c7e6c6d3b54b9c600c6b84f377b2b5c43214d7a2ccbd751a8bc41e0047",
+      "canonical_digest": "12e52b609f0086e8ee3eef9d70670b4b62e80fb717a2980f5ac66dce4b66895e",
       "deployed_mode": 420,
       "sha256": "65116cb2543eace5ad0f853c5796774a2c45aa178c0ae7d196abd5cc2aba4a33",
       "side": "codex",
@@ -848,29 +848,29 @@
     "dot_claude/skills/rex-servers/SKILL.md": {
       "artifact": "rex-servers",
       "canonical": "ai-parity/shared/skills/rex-servers",
-      "canonical_digest": "4536d7f473256c5e1d3dd590adfd47c57cfb702d74779aaed2aeae422956d37e",
+      "canonical_digest": "4d3244c0d236e5940aeb82f879804460bfb2335e789f172919a74082a41b848e",
       "deployed_mode": 420,
-      "sha256": "2b851dd5ef757ae90e5573f18d17dd38bc12ed672eaa1b29d3b42ed576cd32a9",
+      "sha256": "8fd5502e88eb4ecb9b16610eb7b469269f2ac9a98e7e8c24d28e4b1e092f0564",
       "side": "claude",
       "source": "ai-parity/shared/skills/rex-servers/SKILL.md",
-      "source_digest": "e1bed27ee47ebb1061fcd8c4ad8d30291b1dde3602900151590b5d13c0ae8b9b",
+      "source_digest": "a69f3e6577eed1812d197d0cc98ee30cb0485523c5f40fc03181783f6f5fd088",
       "source_mode": 420
     },
     "dot_claude/skills/scientific-figures/SKILL.md": {
       "artifact": "scientific-figures",
       "canonical": "ai-parity/shared/skills/scientific-figures",
-      "canonical_digest": "28e0d6c7e6c6d3b54b9c600c6b84f377b2b5c43214d7a2ccbd751a8bc41e0047",
+      "canonical_digest": "12e52b609f0086e8ee3eef9d70670b4b62e80fb717a2980f5ac66dce4b66895e",
       "deployed_mode": 420,
-      "sha256": "39e9fdcc54c15b09af850e8438541e1403dd102676ea1820bfc5ee190236cf0e",
+      "sha256": "2395ee0efb02086cf9426da4dffa793739e83b83554cec0d56b10e5318dfd80b",
       "side": "claude",
       "source": "ai-parity/shared/skills/scientific-figures/SKILL.md",
-      "source_digest": "cd9df6a0517da3a434875aeaf159f7a781eb8a1e2095bdfa4706df16292a61f7",
+      "source_digest": "7d86f82b3d50fefab9eead828a2750f8bb0790fe8c21228b5bfb234562a0595e",
       "source_mode": 420
     },
     "dot_claude/skills/scientific-figures/prl-layout.md": {
       "artifact": "scientific-figures",
       "canonical": "ai-parity/shared/skills/scientific-figures",
-      "canonical_digest": "28e0d6c7e6c6d3b54b9c600c6b84f377b2b5c43214d7a2ccbd751a8bc41e0047",
+      "canonical_digest": "12e52b609f0086e8ee3eef9d70670b4b62e80fb717a2980f5ac66dce4b66895e",
       "deployed_mode": 420,
       "sha256": "65116cb2543eace5ad0f853c5796774a2c45aa178c0ae7d196abd5cc2aba4a33",
       "side": "claude",
@@ -925,9 +925,9 @@
     "dot_codex/AGENTS.md": {
       "artifact": "global-agents",
       "deployed_mode": 420,
-      "sha256": "684a04d5c5b8e1cf4ab1bb92f82d432525d68d25ed5dc58d1edd30faba8d50fc",
+      "sha256": "89de0be65cb0b9ab9af6c5032b54e6a8aded2fc413fc5616f295650f15c5be60",
       "source": "ai-parity/contracts/AGENTS.md",
-      "source_digest": "f818cdb65bf0355fc557dc93ff2d3da76b75386ad0aa555f4eaa7fcdb3c8a255",
+      "source_digest": "0e2c7b4e90ebc8a9d515d30df278ba10853edcb351f671b4dfd58a878bc70ac4",
       "source_mode": 420
     },
     "dot_codex/agents/debugger.toml": {

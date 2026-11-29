@@ -1,6 +1,7 @@
 ---
 name: eval
 description: Manage eval-driven development workflow. Define, check, and report on capability and regression evals.
+disable-model-invocation: true
 ---
 
 # Eval Command

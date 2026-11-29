@@ -1,328 +1,55 @@
 # Global Claude Code Rules
 
-This file provides global guidance to Claude Code across all projects. It is loaded from `~/.claude/CLAUDE.md`.
-
-Project-specific CLAUDE.md files in individual repositories will be loaded in addition to this global configuration.
-
-## Development Rules
-
-These rules are enforced by the agents and skills configured in this dotfiles setup.
-
-### Development Workflow
-
-**ALWAYS break plans into atomic commits.** When planning any change, first identify the atomic commits that will be created, then execute each commit using this workflow:
-
-**Per-Commit Workflow:**
-1. **Orchestrate** - Use `/orchestrate` to coordinate the work for this commit
-2. **Review** - Use `/architect` to review the source module(s) being changed
-3. **Write Tests** - Use **tdd-guide** agent to write tests first (RED phase)
-4. **Verify Failure** - Run tests to confirm they fail appropriately
-5. **Implement** - Write minimal code to make tests pass (GREEN phase)
-6. **Fix Issues** - Resolve any problems found
-7. **Commit** - Use `/git-commit` to create the atomic commit
-8. **Debug** - Use `/debugger` if tests fail unexpectedly
-
-**Planning Example:**
-```
-Task: "Add user authentication"
-
-Atomic Commits:
-1. Add User model and migration
-2. Add password hashing utility
-3. Add login endpoint with tests
-4. Add logout endpoint with tests
-5. Add auth middleware
-6. Integrate middleware with protected routes
-
-For each commit → follow Per-Commit Workflow above
-```
-
-### Security
-
-Before ANY commit:
-- [ ] No hardcoded secrets (API keys, passwords, tokens)
-- [ ] All user inputs validated
-- [ ] SQL injection prevention (parameterized queries)
-- [ ] XSS prevention (sanitized HTML)
-- [ ] CSRF protection enabled
-- [ ] Authentication/authorization verified
-- [ ] Rate limiting on all endpoints
-- [ ] Error messages don't leak sensitive data
-
-**Secrets in Claude's Context (CRITICAL):** NEVER let secret values — private keys,
-passphrases, API tokens, passwords — appear in command output Claude reads. Anything
-that enters Claude's context leaves the machine.
-
-- Move secrets file-to-file or through pipelines whose output is never printed
-  (e.g. `op ... | ssh-add` via `SSH_ASKPASS`, `op read ... > .env`)
-- Verify secrets indirectly: compare fingerprints, print only MATCH/MISMATCH,
-  inspect JSON as field labels + has-value booleans — never values
-- Public keys and fingerprints are fine to display
-- If a secret must be entered interactively, hand the user a `! <command>` to run
-  themselves instead of handling it
-- If a secret does leak into context, treat it as exposed: say so immediately and
-  rotate/regenerate it
-
-**Security Response Protocol:** If security issue found:
-1. STOP immediately
-2. Use **security-reviewer** agent
-3. Fix CRITICAL issues before continuing
-4. Rotate any exposed secrets
-5. Review entire codebase for similar issues
-
-### Data Visualization
-
-**Never introduce artificial features into plots.** Always show raw measured data as faithfully as possible:
-- **No mirroring** — do not reflect or duplicate data points (e.g. +180° copies on polar plots)
-- **No artificial symmetry** — do not symmetrize unless the user explicitly requests it
-- **No gap-filling** — only plot data that was actually measured
-- Close loop-plots using the real first/last data point, not a synthetic copy
-
-If a standard technique would add non-measured points, flag it and ask first.
-
-### Editor / File Viewer Preferences
-
-**On Windows, open text files with Notepad++, NOT Notepad.** When Claude needs to launch an external viewer for a file it just produced (notebook entries, config snippets, plain-text output, etc.), use Notepad++.
-
-```powershell
-# Preferred Windows file-open pattern
-$np = @(
-  'C:\Program Files\Notepad++\notepad++.exe',
-  'C:\Program Files (x86)\Notepad++\notepad++.exe'
-) | Where-Object { Test-Path $_ } | Select-Object -First 1
-if ($np) {
-    Start-Process $np -ArgumentList '<file path>'
-} else {
-    Start-Process notepad.exe -ArgumentList '<file path>'   # last-resort fallback
-}
-```
+Global guidance for Claude Code across all projects (`~/.claude/CLAUDE.md`).
+Project-specific `CLAUDE.md` files load in addition to these defaults.
 
-On macOS/Linux, use the user's default `$EDITOR` or `open <file>` / `xdg-open <file>` — same principle: prefer the explicit editor over a minimal built-in viewer.
-
-### Coding Style
+## Working Agreements & Commits
 
-**File Organization (language-agnostic):**
-- MANY SMALL FILES > FEW LARGE FILES
-- High cohesion, low coupling
-- 200-400 lines typical, 800 max
-- Functions < 50 lines
-- Nesting depth < 4 levels
-- Extract utilities from large components
+- Inspect repository instructions and relevant source before proposing work; make the smallest change that satisfies the request and preserve unrelated changes in a dirty worktree.
+- Break multi-concern work into **atomic commits** (one logical unit per commit; passes the "AND" test). Never commit, push, force-push, or rewrite history unless explicitly requested.
+- Use `/git-commit` (or the `git-commit` agent) to split mixed worktrees and write conventional commit messages; use `/plan`, `/tdd`, `/code-review`, `/debugger`, and `/verify` for those workflows.
 
-Language-specific patterns (immutability, error handling, input validation, framework conventions) live in language skills (`typescript`, `matlab`, ...) and auto-load when those files are in scope.
+## Security & Secrets (CRITICAL)
 
-### Python Package Management
+- Never hardcode credentials, API keys, passwords, or tokens. Validate untrusted inputs and stop immediately to fix critical security issues before continuing (use the `security-reviewer` agent when security issues arise).
+- **Secrets in Claude's Context:** NEVER let secret values — private keys, passphrases, API tokens, passwords — appear in command output Claude reads. Anything that enters Claude's context leaves the machine.
+  - Move secrets file-to-file or through pipelines whose output is never printed (e.g. `op ... | ssh-add` via `SSH_ASKPASS`, `op read ... > .env`).
+  - Verify secrets indirectly: compare fingerprints, print only `MATCH`/`MISMATCH`, inspect JSON as field labels + has-value booleans — never values. Public keys and fingerprints are fine to display.
+  - If a secret must be entered interactively, hand the user a `! <command>` to run themselves.
+  - If a secret leaks into context, treat it as exposed: report it immediately and recommend rotation.
 
-**ALWAYS use `uv` instead of `pip`** for Python package operations:
+## Data Visualization
 
-```bash
-# NEVER: pip install
-pip install package-name
+**Never introduce artificial features into plots.** Always show raw measured data faithfully:
+- **No mirroring** — do not reflect or duplicate data points (e.g. +180° copies on polar plots).
+- **No artificial symmetry** — do not symmetrize unless explicitly requested.
+- **No gap-filling** — only plot measured data; close loop-plots using the real first/last point, not a synthetic copy.
+- Flag and ask first if a standard technique would add non-measured points.
 
-# ALWAYS: uv
-uv pip install package-name          # If in a venv
-uv pip install --system package-name # System-wide (if needed)
-uvx package-name                     # Run tools without installing
-```
+## Editor / File Viewer Preferences
 
-**For scripts with dependencies**, use inline script metadata:
-```python
-#!/usr/bin/env -S uv run --script
-# /// script
-# dependencies = ["requests", "rich"]
-# ///
-
-import requests
-from rich import print
-```
-
-This allows scripts to auto-install dependencies on first run without manual setup.
-
-### Python Project Creation
-
-**Use Copier with cookiecutter-uv template** for new Python projects:
-
-```bash
-# Create new project
-uvx copier copy gh:fpgmaas/cookiecutter-uv my-project
-
-# Update existing project when template improves
-cd my-project
-uvx copier update
-```
-
-**Why Copier over Cookiecutter:**
-- `copier update` pulls template improvements into existing projects
-- Saves answers in `.copier-answers.yml` for reproducibility
-- Supports version-aware migrations between template versions
-
-### Testing Requirements
-
-**Minimum Test Coverage: 80%**
-
-Test Types (ALL required):
-1. **Unit Tests** - Individual functions, utilities, components
-2. **Integration Tests** - API endpoints, database operations
-3. **E2E Tests** - Critical user flows (Playwright)
-
-**Test-Driven Development (MANDATORY workflow):**
-1. Write test first (RED)
-2. Run test - it should FAIL
-3. Write minimal implementation (GREEN)
-4. Run test - it should PASS
-5. Refactor (IMPROVE)
-6. Verify coverage (80%+)
+- **Windows:** Open text files you produce in Notepad++ (`C:\Program Files\Notepad++\notepad++.exe` or the `(x86)` path); fall back to `notepad.exe` only when Notepad++ is not installed.
+- **macOS / Linux:** Prefer `$EDITOR`, `open <file>`, or `xdg-open <file>` over a minimal built-in viewer.
 
-**Agent Support:**
-- **tdd-guide** - Use PROACTIVELY for new features
-- **e2e-runner** - Playwright E2E testing specialist
-
-### Debugging
-
-**When implementation fails or tests don't pass**, use systematic debugging:
-
-1. **Don't shotgun debug** - Avoid random fix attempts
-2. **Gather evidence** - Read error messages, logs, and relevant code
-3. **Form hypotheses** - Rank possible causes by likelihood
-4. **Create fix plan** - Document root cause and solution before coding
-5. **Verify fix** - Ensure the fix addresses root cause, not symptoms
-
-**Agent Support:**
-- **debugger** - Use PROACTIVELY after first implementation attempt fails
-
-### Git Workflow
+## Coding Style
 
-**Atomic Commits (CRITICAL)** - Each commit should be ONE logical unit of change:
+- Prefer many small, cohesive, loosely coupled files (200–400 lines typical, 800 max; functions < 50 lines; nesting < 4 levels).
+- Language-specific patterns live in skills (`typescript`, `matlab`, ...) and load when those files are in scope.
 
-The "AND" Test: If your commit message needs "and", split it into multiple commits.
+## Python
 
-```bash
-# BAD: Monolithic commit
-git commit -m "fix: login bug and add logout button and update styles"
-
-# GOOD: Atomic commits
-git commit -m "fix: prevent null pointer in login validation"
-git commit -m "feat: add logout button to navbar"
-git commit -m "style: update button hover states"
-```
-
-**What to Split Into Separate Commits:**
-| Don't Combine | Split Into |
-|---------------|------------|
-| Fix bug A + Fix bug B | 2 commits (one per bug) |
-| Remove dead code + Add feature | 2 commits (cleanup, then feature) |
-| Refactor + New functionality | 2 commits (refactor first, then feature) |
-| Formatting + Logic changes | 2 commits (format first, then logic) |
-| Multiple unrelated file changes | Separate by concern |
-
-**Valid Atomic Commits:**
-- Fix a specific bug
-- Add one user-facing feature
-- Update a single dependency
-- Refactor one module (no behavior change)
-- Add/update tests for one feature
-
-**Atomic Commit Checklist:**
-- [ ] Commit does exactly ONE thing
-- [ ] Tests pass after this commit
-- [ ] Could revert this commit without side effects
-- [ ] Message doesn't need "and" to describe changes
-- [ ] Doesn't mix refactoring with new features
-
-**Commit Message Format:**
-```
-<type>: <description>
-
-<optional body explaining WHY, not WHAT>
-```
-Types: feat, fix, refactor, docs, test, chore, perf, ci, style
-
-**Feature Implementation Workflow:**
-1. **Plan First** - Break feature into atomic sub-tasks
-2. **TDD Approach** - Write test, commit; implement, commit
-3. **One Concern Per Commit** - Resist bundling changes
-4. **Code Review** - Use `/code-review` before final push
-5. **Interactive Staging** - Use `git add -p` to separate mixed changes
-
-**Agent Support:**
-- **git-commit** - Use PROACTIVELY before committing to ensure atomic commits
-
-### Performance (Model Selection)
-
-**Haiku** (90% of Sonnet capability, 3x cost savings):
-- Lightweight agents with frequent invocation
-- Pair programming and code generation
-- Worker agents in multi-agent systems
-
-**Sonnet** (Best coding model):
-- Main development work
-- Orchestrating multi-agent workflows
-- Complex coding tasks
-
-**Opus** (Deepest reasoning):
-- Complex architectural decisions
-- Maximum reasoning requirements
-- Research and analysis tasks
-
-**Build Troubleshooting:** If build fails, use `/build-fix`
-
-### Dotfiles Management
-
-Use `dots` command (chezmoi wrapper) to manage dotfiles from any directory:
-
-| Command | Purpose |
-|---------|---------|
-| `dots apply` | Apply dotfiles to home directory |
-| `dots diff` | Preview changes before applying |
-| `dots status` | Show status of managed files |
-| `dots update` | Pull latest changes and apply |
-| `dots edit FILE` | Edit a dotfile source |
-| `dots add FILE` | Add a new file to chezmoi |
-| `dots cd` | Go to dotfiles source directory |
-| `dots git ...` | Run git commands in dotfiles repo |
-| `dots ai ...` | AI parity: sync shared skills between Claude Code and Codex (`status`, `diff`, `sync --write`, `verify`) |
-
-Source directory: `~/.local/share/chezmoi`
-
-**AI parity note:** some `~/.claude/skills` (currently `git-commit`, `keynote`, `llm-pdf-processing`, `matlab`, `matlab-runner`, `pdf-chunk`, `scientific-figures`, `smolvm-sandbox`, `zotero`) are **generated** from canonical sources under `ai-parity/shared/` in the dotfiles repo and kept in parity with Codex (`~/.agents/skills/`) and Antigravity (`~/.gemini/config/skills.json` → `~/.agents/skills/`). Edit the canonical source there — not the deployed copies or the rendered `dot_claude`/`dot_agents` targets — then run `dots ai sync --write`. See `ai-parity/SPEC.md` in the dotfiles repo.
-
-### Claude Code Settings
-
-Configuration managed via `~/.claude/settings.json` (templated from `create_settings.json.tmpl`; the `create_` prefix means chezmoi only creates the file if missing — template changes do NOT propagate to machines that already have one; delete the file and re-apply to pick up updates).
-
-**Default Mode:** `plan` - Claude enters plan mode by default for new tasks.
-
-**Guardrails:**
-| Guardrail | Mechanism | Behavior |
-|-----------|-----------|----------|
-| Git push confirmation | permission `ask` rule `Bash(git push:*)` | Native approval prompt before any push (hooks are non-interactive, so this can't be a hook) |
-| Block arbitrary docs | `PreToolUse` hook on `Write` | Exit-2 blocks new .md/.txt outside README/CLAUDE/AGENTS/CONTRIBUTING/SKILL/MEMORY names and skills/memory dirs |
-| Console.log warning | `PostToolUse` hook on `Edit\|Write` | Exit-2 feeds a console.log warning for .ts/.tsx/.js/.jsx back to Claude |
-| Tirith command vetting | `PreToolUse` hook on `Bash` (`~/.claude/hooks/tirith-check.py`, installed by `tirith setup claude-code --scope user` via the cli-tools run_once scripts) | Every Bash command is analyzed by `tirith check` before execution; malicious patterns (curl\|sh, raw-IP URLs, injection) are denied fail-closed with the reason fed back to Claude |
-
-**Permissions (OS-specific):**
-
-*Common (all platforms):*
-| Type | Commands |
-|------|----------|
-| **Allow** | `Read`, `Edit`, `Write`, `Glob`, `Grep`, `Bash(git:*)`, `Bash(tree:*)`, `Bash(find:*)` |
-| **Ask** | `git reset --hard`, `git push --force` |
-
-*macOS/Linux:*
-| Type | Commands |
-|------|----------|
-| **Deny** | `shutdown`, `reboot`, `halt`, `poweroff`, `mkfs`, `dd`, `fdisk`, `parted`, `sudo`, `doas`, `su` |
-| **Ask** | `rm`, `chmod`, `chown`, `kill` |
-
-*Windows:*
-| Type | Commands |
-|------|----------|
-| **Deny** | `Stop-Computer`, `Restart-Computer`, `shutdown`, `Format-Volume`, `Clear-Disk`, `diskpart`, `bcdedit` |
-| **Ask** | `Remove-Item`, `del`, `rd`, `rmdir`, `icacls`, `Set-Acl`, `Stop-Process`, `taskkill` |
-
-**MCP Servers (personal machines — mirrored across Claude Code, Codex, and Antigravity):**
-| Server | Tools | Notes |
-|--------|-------|-------|
-| `tirith` | `tirith_check_command`, `tirith_check_url`, `tirith_check_paste`, `tirith_scan_file`, `tirith_scan_directory`, `tirith_verify_mcp_config`, `tirith_fetch_cloaking` | Terminal security analysis. Installed via Homebrew/Scoop on personal machines only. Registered via `claude mcp add` / `codex mcp add` in the cli-tools `run_once` scripts and in `dot_gemini/config/mcp_config.json.tmpl`. |
-| `smogon-vgc` | Smogon ladder usage stats, VGC tournament pastes, Pokédex, `@smogon/calc` damage calc | Run via `uvx --from git+https://github.com/dtsong/smogon-vgc-mcp smogon-vgc-mcp`. Personal machines only; registered in `run_once_after_01` (Claude Code & Codex) and `dot_gemini/config/mcp_config.json.tmpl`. |
-| `superlogical` | Rex docs, changelog, and Beta Discord feedback (`search_docs`, `read_doc`, `search_feedback`, etc.) | Remote Streamable HTTP MCP at `https://www.superlogical.com/rex/community-mcp` (OAuth via Discord). Personal machines only; registered in `run_once_after_01` (Claude Code & Codex; run `codex mcp login superlogical` interactively) and `dot_gemini/config/mcp_config.json.tmpl`. |
+- **Always use `uv` instead of `pip`** (`uv pip install`, `uvx`, project lockfiles).
+- For standalone scripts with dependencies, use PEP 723 inline metadata (`#!/usr/bin/env -S uv run --script` with `# /// script`).
+- For scaffolding new Python projects, use `uvx copier copy gh:fpgmaas/cookiecutter-uv <project>` (updates via `uvx copier update`).
+
+## Debugging & Verification
+
+When something fails, debug systematically (never shotgun-debug):
+1. Gather exact error messages, logs, and reproduction steps.
+2. Trace the real execution path and rank hypotheses by evidence.
+3. State the root cause and minimal fix plan before editing (use `/debugger` after a first fix fails).
+4. Do not claim completion without running the relevant available checks and reporting exact commands and outcomes; if a check cannot run, state why and the remaining risk.
+
+## Dotfiles
+
+Dotfiles live in `~/.local/share/chezmoi` (managed via `dots diff|apply|status|update|add|ai`). Parity-shared skills are rendered from `ai-parity/shared/` via `dots ai sync --write` — edit canonical sources there, not deployed copies or rendered `dot_claude`/`dot_agents` targets. See repo `CLAUDE.md` and `AGENTS.md` when working inside `~/.local/share/chezmoi`.

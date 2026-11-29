@@ -1,13 +1,11 @@
 ---
 name: rex-servers
 description: >-
-  How the user's Rex (Superlogical) terminal multiplexer is set up across their
-  Macs: the server/client/host/home model, reaching one Mac's Rex from another
-  over Rex's built-in Tailscale node, declaring hosts with rex.host{} in the
-  chezmoi-managed init.lua, and the auto-reload on dots update. Use when adding
-  or debugging a Rex remote host, "Nothing is listening at 100.x:7297", hosts not
-  appearing after dots update, rex not on PATH, or ssage/ShellSage inside Rex.
-  For general Rex CLI usage defer to Rex's own built-in `rex` skill.
+  Rishi's Rex multiplexer setup across Macs: remote Tailscale hosts (`rex.host`
+  in `init.lua`), auto-reload on `dots update`, and `ssage` in Rex panes. Use
+  when adding/debugging Rex hosts, "Nothing is listening at 100.x:7297", `rex`
+  off PATH, or `ssage` inside Rex. Defer general Rex CLI usage to the built-in
+  `rex` skill.
 ---
 
 # Rex — servers, remote hosts, and how the dotfiles wire it

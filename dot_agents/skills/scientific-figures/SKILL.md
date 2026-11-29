@@ -1,15 +1,10 @@
 ---
 name: scientific-figures
 description: >-
-  Rules for producing publication-quality scientific figures (line plots, 2D
-  intensity maps, polar/RA plots, schematics) that faithfully represent
-  measured data. Use whenever creating, editing, or reviewing a figure or plot
-  for a paper, presentation, or report in MATLAB, Python/matplotlib, or Blender.
-  Always represent data faithfully unless the user explicitly asks otherwise:
-  never silently clip or saturate color ranges, interpolate data images, mirror
-  or symmetrize measurements, or fill gaps. Also apply Hoffman/Tufte figure
-  craft, accessible palettes, final-size typography, labeled units and
-  colorbars, and vector export.
+  Publication-quality scientific figures (line plots, 2D intensity maps,
+  polar/RA plots, schematics) in MATLAB, Python/matplotlib, or Blender. Use
+  whenever creating, editing, or reviewing figures for papers, presentations,
+  or reports.
 ---
 
 # Scientific figures

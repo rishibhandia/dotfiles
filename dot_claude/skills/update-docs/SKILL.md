@@ -1,6 +1,7 @@
 ---
 name: update-docs
 description: Sync documentation from source-of-truth. Updates READMEs, generates contribution guides, and identifies obsolete docs.
+disable-model-invocation: true
 ---
 
 # Update Documentation

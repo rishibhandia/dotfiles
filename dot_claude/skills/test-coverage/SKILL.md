@@ -1,6 +1,7 @@
 ---
 name: test-coverage
 description: Analyze test coverage and generate missing tests. Identifies under-covered files and creates unit, integration, and E2E tests.
+disable-model-invocation: true
 ---
 
 # Test Coverage

@@ -1,6 +1,7 @@
 ---
 name: checkpoint
 description: Create or verify a checkpoint in your workflow. Saves state for comparison and rollback.
+disable-model-invocation: true
 ---
 
 # Checkpoint Command

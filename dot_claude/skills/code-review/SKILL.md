@@ -1,6 +1,7 @@
 ---
 name: code-review
 description: Comprehensive security and quality review of uncommitted changes. Reviews for OWASP vulnerabilities, code quality, and best practices.
+disable-model-invocation: true
 ---
 
 # Code Review
