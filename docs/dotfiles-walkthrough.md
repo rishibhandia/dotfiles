@@ -56,7 +56,7 @@ machine type: `work`, Scoop missing, or `DOTFILES_PORTABLE=1`.
 
 | Flag | Gates |
 |---|---|
-| `personal` | command-scoped 1Password API keys for `llm`, age encryption + key file, zotero/keynote skills, LiteParse, personal MCP registrations (`tirith`, `smogon-vgc`, `superlogical` across Claude/Codex/Antigravity), lab-sync function |
+| `personal` | command-scoped 1Password API keys for `llm`, age encryption + key file, zotero/keynote skills, LiteParse, personal MCP registrations (`tirith`, `superlogical` across Claude/Codex/Antigravity), lab-sync function |
 | `work` | NYU email in git config; personal apps (1Password, tailscale, …) excluded from the Brewfile; on Windows forces `portable` (no Scoop at all) |
 | `portable` (Windows) | GitHub-release externals instead of Scoop, PowerShell 7 zip + Windows Terminal, psmux shell path, Astral uv installer, font install path |
 | `ephemeral` | skips prompts/secrets; CI profile |
@@ -115,7 +115,7 @@ macOS sequence:
 4. `01-install-cli-tools` (once) — Claude Code (with Rosetta-aware arch check
    that force-reinstalls a wrong-arch binary), Shell Sage, the rtk PreToolUse
    hook (`rtk init -g --auto-patch --hook-only`), vim-plug + headless
-   PlugInstall; personal machines also register the `tirith`, `smogon-vgc`, and
+   PlugInstall; personal machines also register the `tirith` and
    `superlogical` MCPs for Claude Code (deliberately without `claude mcp list`,
    which can hang) and for Codex when `codex` is installed.
 5. `02`–`09` — the Mac mini stack (all no-ops elsewhere; see below).
@@ -265,7 +265,7 @@ key and secret-bearing templates are ignore-gated.
   `~/.gemini/config/`: `skills.json` pointing directly at `~/.agents/skills`
   (zero-duplication 3-way skill parity), `rules/AGENTS.md.tmpl` including
   `ai-parity/contracts/AGENTS.md`, `.personal`-gated `mcp_config.json.tmpl`
-  (`tirith`, `smogon-vgc`, `superlogical`), `plugins.json.tmpl` pinning the
+  (`tirith`, `superlogical`), `plugins.json.tmpl` pinning the
   `i-have-adhd` submodule, `hooks.json.tmpl` + Python `PreToolUse` hooks
   (`block_arbitrary_docs.py`, `tirith_check.py`), and a fresh-machine
   `antigravity-cli/create_settings.json.tmpl` seed.

@@ -29,7 +29,7 @@ dots ai sync --write              # Render canonical AI sources into chezmoi sou
 
 ## Key Repository Rules
 
-- **Strict `.personal` gating:** Personal-only MCPs (`tirith`, `smogon-vgc`, `superlogical`), skills (`zotero`, `keynote`), LiteParse, and 1Password calls must stay gated on `{{ if .personal }}` so work machines and non-personal CI templates never invoke them.
+- **Strict `.personal` gating:** Personal-only MCPs (`tirith`, `superlogical`), skills (`zotero`, `keynote`), LiteParse, and 1Password calls must stay gated on `{{ if .personal }}` so work machines and non-personal CI templates never invoke them.
 - **Runtime state stays unmanaged:** Never track or propose managing `~/.codex` runtime files (`config.toml`, sqlite, sessions, auth) or `~/.gemini` runtime files (`antigravity-cli/brain/`, `builtin/`, `antigravity/`, `antigravity-ide/`, OAuth/caches), or Rex's `$HOME`-local `rex skill setup` output.
 - **Rex multiplexer (`dot_config/rex/init.lua`):** macOS-only (`.chezmoiignore`). `init.lua` only holds server-side keybindings, modes, custom actions, event hooks, and remote hosts (`rex.host`); themes/fonts live in Rex GUI Settings.
 - **Windows compatibility:** `*.ps1.tmpl` must remain strictly ASCII (PowerShell 5.1 mis-decodes BOM-less UTF-8 em-dashes); JSON templates embedding Windows paths must backslash-escape (`replace "\\" "\\\\"`).
