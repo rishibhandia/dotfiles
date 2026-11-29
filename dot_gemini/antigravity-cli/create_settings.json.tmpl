@@ -1,4 +1,13 @@
 {
   "colorScheme": "dark",
-  "toolPermission": "proceed-in-sandbox"
+  "toolPermission": "proceed-in-sandbox",
+  "statusLine": {
+    "type": "command",
+{{- if eq .chezmoi.os "windows" }}
+    "command": "{{ if .portable }}powershell{{ else }}pwsh{{ end }} -NoProfile -File \"{{ .chezmoi.homeDir | replace "\\" "\\\\" }}\\.gemini\\antigravity-cli\\statusline.ps1\"",
+{{- else }}
+    "command": "~/.gemini/antigravity-cli/statusline.sh",
+{{- end }}
+    "enabled": true
+  }
 }
