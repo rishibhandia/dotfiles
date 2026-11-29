@@ -165,79 +165,7 @@ terminal-widget completions --shell zsh --name terminal-widget --stdout \
 The checked-in script is a **generated snapshot** — regenerate it with the command above
 after an app update adds or renames flags.
 
-**Widget recipes.** Terminal Widget's intended model (see
-[terminalwidget.app/cli](https://terminalwidget.app/cli/) and `/recipes`): place a widget,
-name its **Target name** in Edit Widget, then write to that target from anything — CLI,
-Shortcuts, AppleScript, or the URL scheme. The house style is *one small script per
-widget*, stored in `~/bin` upstream (here: `dot_local/bin/`, already on `PATH`), scheduled
-by a launchd user agent. Content is normally **piped in** (`--text -`, `--chart -`,
-`--table -`, `--json -`), which keeps your shell's PATH and aliases and sidesteps the
-CLI's sandbox.
-
-| Script | Widget | Schedule |
-|--------|--------|----------|
-| `dot_local/bin/executable_tw-memory` | target `widget1` — memory sections (App/Wired/Compressed/Cached/Free) as labelled coloured bars | `com.rishi.tw-memory` LaunchAgent, 60s |
-| `dot_local/bin/executable_tw-energy` | target `energy` — top energy consumers as coloured bars | `com.rishi.tw-energy` LaunchAgent, 120s |
-
-**One target per widget.** Two scripts pointed at the same target just overwrite each
-other every interval. Adding a recipe means placing a new widget and setting its
-**Target name** to match — a GUI step in Edit Widget that cannot be scripted.
-
-Both are gated darwin + personal. Conventions worth keeping for future `tw-*` recipes:
-- Always pass `--background-mode` on anything scheduled; otherwise each firing hands off
-  through LaunchServices and steals focus.
-- The CLI is sandboxed and **cannot read arbitrary file paths** — `--json foo.json` and
-  `--table foo.csv` fail outside its scopes. Pipe instead.
-- Charts autoscale to the data range; pass `--base-zero` for percentages so a 2% drift
-  doesn't render as a cliff.
-- The small widget family is ~155pt square and fits about a title, a chart, and one
-  caption. Stacking a second caption, timestamp, and buttons makes them overlap.
-- Memory usage = `(active + wired + compressed) / hw.memsize` from `vm_stat`, matching
-  Activity Monitor. `memory_pressure`'s "free percentage" measures pressure, not usage,
-  and reads far too optimistic.
-- `--append`/`--limit` can maintain a rolling series in-app, but cannot carry
-  `--caption-*`; the upstream network-speed recipe keeps a history file and passes the
-  full series with `--chart`, which is what `tw-memory` does.
-- zsh does not word-split unquoted variables: stash flags in an array
-  (`args=(--theme dark)` … `"${args[@]}"`), never a plain string.
-- `--title` is rejected alongside `--table`; let the header row label the table.
-- **Colour comes from ANSI, not from tables.** Tables take colour only from widget-level
-  flags (`--text-color` etc.) — there is no per-cell or per-row colour. For anything
-  where colour must carry meaning (severity, category), emit truecolor escapes
-  (`\033[38;2;R;G;Bm`) into `--text -` with `--ansi-mode on`; they survive into the
-  payload and render. Both `tw-*` scripts draw their bars from `█`/`░` this way.
-- `awk`'s `%-9s` pads by **bytes**, so a multi-byte character (`…`) silently overruns the
-  field and breaks column alignment. Truncate to ASCII in fixed-width output.
-- Use `--font Menlo` whenever output is column-aligned; the default proportional font
-  makes block-character bars ragged.
-- Grouped series (`--chart "a b/c d"` with comma-separated `--fg`) render **side by
-  side, not stacked**, and there is no legend — at small widget sizes, labelled ANSI rows
-  communicate a breakdown better than an unlabelled multi-series chart.
-- **Time-series stacked charts were tried and abandoned — don't redo this.** A 100%
-  stacked column chart (Muller plot) of the memory mix over time looked bad at widget
-  size in every form attempted, and the labelled section bars read better. What was
-  learned, so it needn't be rediscovered:
-  - There is **no stacked chart format**; grouped series render side by side, and there
-    is no legend.
-  - Drawn from `█` cells, resolution is one row per `1/HEIGHT` of RAM — at `HEIGHT=8`
-    that is 12.5%, so anything under ~6% (usually Free) vanishes entirely.
-  - **ANSI background colours do render** (verified on-screen), so a cell can carry two
-    colours, and the lower block glyphs `U+2581..U+2588` fill 1/8..8/8. That buys
-    `HEIGHT * 8` levels — 64 levels, 1.6% of RAM — and it still looked bad.
-  - **A real PNG cannot be scheduled.** `--image` reads only from the app's own group
-    container (not `/tmp`, `~/.local/state`, `/Users/Shared`, `~/Public`,
-    `~/Library/Caches`, or `~/Library/Application Support` — all verified), and a
-    launchd-spawned process cannot write there without Full Disk Access, failing with
-    `PermissionError: [Errno 1] Operation not permitted` even when overwriting an
-    existing file. An interactive shell succeeds because the terminal already holds
-    that grant. `data:` URIs are rejected outright. Text has no such restriction.
-- Energy impact comes from `top`'s POWER column — the same unitless score Activity
-  Monitor's Energy tab shows (CPU, GPU, wakeups, I/O), **not watts**. Treat it as a
-  ranking. It needs `top -l 2` (the first sample has no delta), which costs ~2s per run
-  and is why `tw-energy` runs at 120s rather than 60s. Filter out `top` itself, which
-  otherwise ranks near the top of its own measurement.
-- Both stats scripts map PIDs to full command paths and group by the outermost `.app`,
-  so a browser's content processes report as one row instead of a dozen.
+**Widget recipes:** the `tw-*` scripts (`tw-memory`, `tw-energy`; darwin + personal, launchd-scheduled) and every Terminal Widget gotcha (sandboxed CLI can't read files, colour only via ANSI, no stacked charts, why PNGs can't be scheduled, energy is a score not watts) live in [`docs/macos-terminal-widget.md`](docs/macos-terminal-widget.md). Read it before adding or changing a `tw-*` recipe.
 
 ### Security Tools
 - **tirith** - Terminal security tool that guards against URL/ANSI injection attacks
@@ -273,16 +201,7 @@ Scripts that run automatically during `chezmoi apply`:
 - `windows/run_once_before_install-portable-shells.ps1.tmpl` - Portable Windows only: PowerShell 7 zip → `~/.local/opt/pwsh` (skipped when the system MSI install at `$env:ProgramFiles\PowerShell\7\pwsh.exe` exists — that copy is IT/Microsoft-Update managed and already on the machine PATH), Windows Terminal via `winget --scope user` (else portable zip → `~/.local/opt/windows-terminal`)
 - `windows/run_once_after_01-install-cli-tools.ps1.tmpl` - Installs Claude Code, Tirith (Scoop only), psmux, nvim plugins (if nvim exists), wires rtk hook (Windows). All Windows `.ps1` scripts run via `[interpreters.ps1]` with a process-scoped `-ExecutionPolicy Bypass`, so a Restricted policy on a work machine doesn't block them; the machine's policy is never changed.
 - `darwin/run_once_after_configure-macos.sh` - Configures macOS preferences
-- `run_once_after_02-install-adguardhome.sh.tmpl` - Installs AdGuard Home on the Mac mini (LAN DNS host) — gated to `rishi-macmini-2020`
-- `run_once_after_03-configure-mini-always-on.sh.tmpl` - `pmset` 24/7 settings for the Mac mini — gated to `rishi-macmini-2020`
-- `run_after_04-set-mini-dns-loopback.sh.tmpl` - Points the Mac mini's resolver at `127.0.0.1` once AGH is answering — gated to `rishi-macmini-2020`. Runs on every apply and converges: after the AGH first-run wizard, just `chezmoi apply`. When already converged it changes nothing and never prompts for sudo.
-- `run_after_05-start-colima.sh.tmpl` - Runs Colima from its XDG location (`~/.config/colima`) with 4 CPU / 6 GiB and `/Volumes/Easystore` mounted **read-only** (so the Shoko container can read the anime library) — gated to `rishi-macmini-2020`. Replaces the old `brew services` approach with a chezmoi-managed LaunchAgent (`~/Library/LaunchAgents/com.rishi.colima.plist`, gated via `.chezmoiignore`) that pins `COLIMA_HOME` because Colima 0.10.x has flaky XDG auto-detection (`COLIMA_HOME` is also exported in `private_dot_zshenv.tmpl` for interactive shells). Runs on every apply (converges once colima is installed and the drive is mounted); creates the VM only if missing, **never deletes** an existing VM (that would wipe Docker named volumes such as Shoko's DB). Recreating the VM (e.g. to change mounts/resources) is a deliberate manual step: `colima delete && rm -rf ~/.colima` then re-run.
-- `run_after_06-tailscale-serve.sh.tmpl` - Exposes the mini's services over Tailscale Serve (tailnet-only HTTPS), all under `https://<mini>.<tailnet>.ts.net`: Jellyfin on `:8443` (`localhost:8096`), Shoko on `:8111`, and the Showtime Finder at `/showtime` (`localhost:5151`) — gated to `rishi-macmini-2020`. Uses a dedicated HTTPS port instead of a path mount: Jellyfin double-prefixes its `BaseUrl` on redirects (e.g. `/jellyfin/System/Info/Public` → `/jellyfin/jellyfin/web/`), which browsers tolerate but native mobile apps don't. Requires the mini to already be logged into a tailnet; otherwise the script logs a notice and retries on the next apply.
-- `run_after_07-install-shoko.sh.tmpl` - Runs **Shoko Server** as a Docker container (`ghcr.io/shokoanime/server`) on Colima — gated to `rishi-macmini-2020`. Shoko is the anime metadata/organization backend for Jellyfin's Shokofin plugin. Writes `~/.config/shoko/docker-compose.yml` then `docker compose up -d`. The anime drive is bind-mounted at its identical host path (`/Volumes/Easystore/Movies & Shows`, read-only) so Shokofin's host-side symlinks resolve without remapping; Shoko's own data lives in the `shoko-config` Docker named volume. API/UI on `127.0.0.1:8111` (localhost-only). Runs on every apply with a converged fast-path (compose unchanged + Shoko answering); also wires `~/.docker/config.json`'s `cliPluginsExtraDirs` so the brew docker CLI finds the Compose v2 plugin. See `docs/shoko-jellyfin.md` for the manual UI/API steps.
-- `run_after_08-jellyfin-keepalive.sh.tmpl` - Loads a LaunchAgent (`~/Library/LaunchAgents/com.rishi.jellyfin.plist`) that watchdogs Jellyfin and relaunches it if it goes down — crash, reboot, or the macOS app's in-app "Restart" (which otherwise stops the server without relaunching) — gated to `rishi-macmini-2020`. Drives the real `.app` via `open` to keep its macOS file-access (TCC) permission to the external media drive.
-- `run_after_10-install-rustdesk-server.sh.tmpl` - Runs the **RustDesk OSS server** (`hbbs` rendezvous + `hbbr` relay) as Docker containers on Colima — gated to `rishi-macmini-2020`. Self-hosted replacement for AnyDesk, whose free tier nags about commercial use when reaching a work machine. Writes `~/.config/rustdesk/docker-compose.yml` then `docker compose up -d`; converging fast-path like script 07. **Port binding is split by trust level:** the native ports (21115/tcp, 21116/tcp+udp, 21117/tcp) bind `0.0.0.0` so a router forward can reach them, while the WebSocket listeners (21118, 21119) bind **loopback only** — hbbs/hbbr trust `X-Real-IP`/`X-Forwarded-For` on those ports *without validating them*, so anything that reaches them directly can spoof a client IP. Only ever front them with a reverse proxy that sets those headers itself. Clients authenticate with the server's ed25519 public key (printed at the end of the script), so the native ports being reachable does not make this an open relay. `ALWAYS_USE_RELAY=N` keeps sessions on direct P2P where possible, keeping the mini's upstream out of the hot path.
-
-**Note on the `docker` CLI:** scripts 07 and 10 both gate on `command -v docker`. Homebrew's `docker` formula was found *installed but unlinked* (2026-07-26), so `/opt/homebrew/bin/docker` was missing and **script 07 had been silently no-op'ing on every apply** — Shoko only stayed up because `restart: unless-stopped` kept the existing container alive. Fix is `brew link --overwrite docker`. If either script starts logging "docker not installed yet", check linkage before anything else.
+- `run_*_02` … `run_after_10` — the Mac mini stack (AdGuard Home, pmset, DNS loopback, Colima, Tailscale Serve, Shoko, Jellyfin keep-alive, RustDesk server), all gated to `rishi-macmini-2020`. Per-script details, including the `docker` CLI linkage gotcha: [`docs/mac-mini.md`](docs/mac-mini.md#chezmoi-scripts).
 
 ### Windows Portable Mode (`.chezmoiexternal.toml.tmpl`)
 Used on **every work machine** (the template forces `.portable = true` when `.work`, even if Scoop is on PATH), on personal machines with `DOTFILES_PORTABLE=1`, and as the fallback when Scoop is unavailable. Downloads pre-built binaries directly from GitHub releases to `~/.local/bin`, which is added to PATH in the PowerShell profile. Covers: rg, fd, bat, fzf, zoxide, starship, lsd, jq, yq, gh, duf, fastfetch, ruff — plus the Hack Nerd Font (portable mode only; Scoop's `nerd-fonts/Hack-NF` owns fonts otherwise, and installing both ways made them fight over the same HKCU registry names). Note: nvim, navi, and tirith are NOT included in portable mode (decided 2026-10 for the work tool set). Also installed on portable machines: git/chezmoi (bootstrap), uv/uvx (Astral), Claude Code, psmux, PowerShell 7 (zip, unless a system MSI install already exists), Windows Terminal. Deliberately excluded: language toolchains (go, rustup, nodejs), rclone, yt-dlp, broot, btop, and the personal GUI apps. Anything new added here must be per-user and need no admin; `scripts/uninstall.ps1` must learn every new path and PATH entry.
@@ -302,22 +221,11 @@ Used on **every work machine** (the template forces `.portable = true` when `.wo
 
 **Scoop installer gotcha:** get.scoop.sh's `Exit-Install` calls a bare `break` when run through `iex`, which unwinds through any `try/catch` and silently ends the *calling* script. `install.ps1` therefore downloads it and runs it as a `-File` child process (where it uses `exit`), after first checking the execution policy.
 
-**Cask upgrades that need `sudo` (bites hardest on the mini):** some casks — `tailscale-app`, `macfuse`, anything installing a pkg or system extension — shell out to `sudo` during uninstall-then-reinstall. In a non-interactive shell that fails with `sudo: a terminal is required`, but **only after brew has already quit the running app**. On the mini that means the service stays down and the upgrade never completes. Symptom seen 2026-08-02: `brew upgrade --cask tailscale-app` quit Tailscale, failed at the sudo step, and left the mini off the tailnet (AGH/LAN DNS was unaffected — it's a LaunchDaemon and doesn't route through Tailscale). Run these yourself with a `! sudo -v && brew upgrade --cask <name>` rather than delegating them, and prefer doing them when you're physically at the machine.
-
-**Don't pass `--greedy` — the default already handles self-updating casks.** Casks flagged `auto_updates: true` (e.g. `tailscale-app`) are *excluded* from plain `brew outdated --cask` / `brew upgrade --cask` by design, because the app updates itself. `--greedy` overrides that and drags them back in, where brew compares against its own stale install receipt: on 2026-08-02 it reported `tailscale-app 1.62.1 != 1.98.10` while the running app and system extension were actually **1.98.8**. Acting on that triggered the sudo-abort above and took the mini off the tailnet — caused entirely by the flag, not by anything wrong with the install.
-
-| Invocation | Includes |
-|---|---|
-| `brew outdated --cask` | normal casks only — **use this** |
-| `--greedy` | everything, incl. self-updaters — avoid |
-| `--greedy-auto-updates` | only self-updating casks |
-| `--greedy-latest` | only `version :latest` casks (the useful middle ground: they never show as outdated otherwise) |
-
-If you do need to know a self-updating app's real version, ask the app, not brew: `tailscale version`, `systemextensionsctl list | grep -i tailscale`.
-
-**`libtiff` ⇄ `webp` circular dependency warning is cosmetic — do NOT run the suggested fix.** `brew bundle check` prints "Formulae dependency graph sorting found a circular dependency: libtiff, webp" and suggests `brew uninstall --ignore-dependencies --force libtiff webp`. **Ignore it.** The cycle is real and intentional upstream, not stale keg-tab data: `libtiff.dylib` links `libwebp` (WebP codec) and webp's `cwebp`/`dwebp`/`img2webp` link `libtiff` (TIFF I/O). Installed receipts already match the current formula definitions, so a reinstall pours identical bottles and the warning returns — while `--ignore-dependencies --force` temporarily breaks ~19 dependents (`qt`, `mpv`, `poppler`, `deno`, `yt-dlp`, `librsvg`, `gtk4`, `libheif`…). `brew doctor` reports no linkage problems and `brew bundle check` still returns "satisfied". It only affects Homebrew's topological sorter.
-
-**Version-locked casks:** `onyx` ships a separate build per macOS major version (the cask URL carries the version, e.g. `/download/26/OnyX.dmg`) and declares `depends_on macos`. Homebrew picks the right build from the running OS automatically, but after a macOS major upgrade you need `brew reinstall --cask onyx` — `brew upgrade` won't switch builds on its own if the cask version string hasn't changed.
+**Homebrew gotchas** (full detail in [`docs/homebrew-gotchas.md`](docs/homebrew-gotchas.md); read it before upgrading casks or acting on a brew warning):
+- Never pass `--greedy`; plain `brew outdated --cask` already handles self-updating casks, and `--greedy` reports stale versions.
+- Casks that `sudo` during upgrade (`tailscale-app`, `macfuse`, pkg/system-extension casks) quit the app *before* failing non-interactively. Hand the user `! sudo -v && brew upgrade --cask <name>` instead of running them.
+- Ignore the `libtiff` ⇄ `webp` circular-dependency hint; never run its suggested `--ignore-dependencies --force` uninstall.
+- After a macOS major upgrade, `onyx` needs `brew reinstall --cask onyx`.
 
 ### AI Parity (Claude ↔ Codex Skill Sync)
 
@@ -462,223 +370,12 @@ Current learned files:
 
 > MATLAB/TA patterns formerly listed here were consolidated into the **matlab** skill (`dot_claude/skills/matlab/`): `fft.md`, `performance.md`, `plotting.md`, `style-guide.md`, `ta.md`.
 
-## Mac Mini AdGuard Home Setup
+## Mac Mini (`rishi-macmini-2020`)
 
-The Mac mini (`rishi-macmini-2020`) hosts LAN-wide DNS via AdGuard Home. Most setup is automated by chezmoi scripts 02-04 (02/03 are `run_once`; 04 is `run_` and converges on every apply); the items below are the bits that genuinely can't live in chezmoi.
+The mini hosts LAN DNS (AdGuard Home), Colima/Docker (Shoko, RustDesk), Jellyfin, and Tailscale Serve. Read the relevant runbook before touching it:
 
-### What's automated by chezmoi
-- **Install** AGH binary into `/Applications/AdGuardHome` (`run_once_after_02`)
-- **Always-on** `pmset` settings so the mini doesn't sleep (`run_once_after_03`)
-- **DNS loopback** — point the mini's resolver at `127.0.0.1` once AGH answers (`run_after_04`, converges on every apply)
-- **Seed restore** — if `~/.local/share/adguardhome-seed/AdGuardHome.yaml` is present (decrypted from the age-encrypted source), `run_once_after_02` copies it to `/Applications/AdGuardHome/` so AGH boots fully configured (no first-run wizard)
-
-### Manual checklist (one-time per machine / per Apple ID / per device)
-
-**Router (Linksys MR7500, lives on the device, not chezmoi-able)**
-- [ ] DHCP Reservation pinning the mini's MAC → `192.168.1.185` — Connectivity → Local Network → DHCP Reservations. **Pin the interface the mini actually uses** (wired `en0` = `14:98:77:49:6b:6d`, or Wi-Fi `en1` hardware MAC = `14:98:77:60:dc:a9`). If on Wi-Fi, **Private Wi-Fi Address must be OFF** for the home network first (see next item), otherwise the mini presents a randomized MAC that won't match the reservation.
-- [ ] Static DNS 1 = `192.168.1.185`, DNS 2 + 3 empty — same screen, DHCP Server section. Use the *web UI* at `http://192.168.1.1`; the Linksys app hides this field on Hydra firmware
-
-**On the mini — if connected via Wi-Fi rather than Ethernet**
-- [ ] Private Wi-Fi Address OFF for the home network — System Settings → Wi-Fi → Details… → Private Wi-Fi Address → Off. macOS defaults this ON, which randomizes the MAC per-network and breaks the `.185` DHCP reservation. Wired Ethernet (`en0`) is never randomized and is preferred for an always-on DNS host.
-
-**Per-Apple-ID** — apply to the iCloud account, not to chezmoi
-- [ ] iCloud Private Relay off — Settings → [your name] → iCloud → Private Relay → Off. (Otherwise Safari bypasses local DNS for HTTPS.)
-
-**Per-browser** — app-internal preference, gets clobbered if chezmoi'd
-- [ ] Chrome: Settings → Privacy & Security → "Use secure DNS" → Off (or "With current service provider"). DoH inside Chrome bypasses the system resolver.
-- [ ] Firefox: Settings → Privacy & Security → "DNS over HTTPS" → "Off"
-- [ ] Edge: similar to Chrome — Settings → Privacy → "Use secure DNS" → Off
-
-**Per-device on the LAN** — usually nothing required (DHCP hands DNS out to clients), but force a lease renewal after the router DHCP change so devices pick up the new DNS server right away.
-
-### Troubleshooting: "LAN devices aren't being filtered"
-
-Almost always a **reachability/addressing** problem, not AGH itself. AGH can be perfectly healthy (filtering correctly when queried directly) while clients get no filtering — because they're pointed at `192.168.1.185` and the mini has drifted off that IP.
-
-**Diagnose in order (stop at the first failure):**
-
-```bash
-# 1. Is AGH running and filtering AT ALL? (query the loopback directly)
-dig +short @127.0.0.1 doubleclick.net          # expect 0.0.0.0 → engine is fine
-ps aux | grep '[A]dGuardHome'                   # expect the -s run process
-
-# 2. Is the mini actually AT .185? (this is the usual culprit)
-ipconfig getifaddr en0                          # wired — expect 192.168.1.185
-ipconfig getifaddr en1                          # Wi-Fi — expect 192.168.1.185
-dig +short +time=2 +tries=1 @192.168.1.185 doubleclick.net   # 0.0.0.0 = reachable+filtering; timeout = mini not at .185
-
-# 3. Is the active interface presenting a randomized MAC?
-ifconfig en1 | grep ether                       # if it's NOT 14:98:77:60:dc:a9, Private Wi-Fi Address is ON
-networksetup -listallhardwareports              # maps en0/en1 → hardware MAC
-```
-
-**Root cause seen before (2026-06):** built-in Ethernet (`en0`) was unplugged → mini fell back to **Wi-Fi (`en1`) with Private Wi-Fi Address ON** → presented a randomized MAC (`b6:b6:…`) → router didn't match the reservation → mini got a *dynamic* lease (`192.168.1.28`) → nothing at `.185` → every client's DNS queries timed out and fell back to unfiltered upstream. AGH was healthy the whole time.
-
-**Fix:** either plug in Ethernet (reclaims `.185` via the wired reservation), or turn Private Wi-Fi Address OFF and pin the Wi-Fi hardware MAC (`14:98:77:60:dc:a9`) to `.185`. Then renew leases / toggle Wi-Fi on affected clients so they stop using the cached dead resolver. Confirm via the AGH Query Log at `http://192.168.1.185:3000` populating as a client browses.
-
-### DNS architecture: LAN vs roaming (the decided design)
-
-**Decision (2026-07):** do **not** route AGH over Tailscale. Keep the split below. Rationale
-below; this replaced an earlier plan to add AGH as a tailnet global nameserver, which
-Tailscale blocks anyway (see "Why not AGH over Tailscale").
-
-| Scope | Resolver | Notes |
-|---|---|---|
-| **LAN clients** | **AdGuard Home** on the mini (`192.168.1.185`), handed out by router DHCP | Self-hosted blocklists + unified query log. Set AGH's **upstream → NextDNS** so LAN also gets NextDNS filtering layered under AGH's own rules. |
-| **Roaming / tailnet** | Per-device **NextDNS profile** (preferred), *not* Tailscale's global override | Filter roaming devices at the device level so you can add per-SSID exceptions (e.g. disable on the corporate Wi-Fi). Keep Tailscale's **Override DNS servers OFF** — see the tradeoff below. |
-| **The mini itself** | AGH via MagicDNS fallback to `127.0.0.1` | Tailscale MagicDNS forwards non-`.ts.net` queries to the system default, which the loopback fix points at AGH. |
-
-Two independent "NextDNS" roles — don't conflate them: **AGH's upstream = NextDNS**
-(only affects queries that reach AGH, i.e. LAN) vs **Tailscale's global nameserver =
-NextDNS** (roaming devices hit NextDNS *directly*, bypassing the mini entirely). They can
-point at the same provider but are different layers.
-
-**Why not AGH over Tailscale (why this is the right call, not a limitation we settled for):**
-- **A self-hosted box can't be its own backup.** Whatever stays up when the mini is down must live *off* the mini — i.e. a cloud resolver. NextDNS already is that. Making AGH the roaming resolver would make all roaming DNS depend on the mini's uptime + tailnet reachability.
-- **Tailscale won't allow it alongside NextDNS anyway.** With a **DoH** global nameserver configured (NextDNS is DoH), the admin console forces any *additional* nameserver to be **restricted to a search domain** (Split DNS) — you cannot add a second *global* one. Tailscale also does no health-checked failover between resolvers. (This is the "Restrict to domain won't turn off" wall hit in the console.)
-
-**Why Tailscale "Override DNS servers" stays OFF (corporate-DNS tradeoff):** turning it ON
-forces *all* DNS on every tailnet device to the global nameserver while Tailscale is
-connected, **ignoring the local network's DNS**. That breaks resolution of
-local/corporate internal names — intranet hosts, printers, and shares behind a private
-DNS server (e.g. a private AD domain) return NXDOMAIN, so you can't reach them by name on
-a work network. (`.local`/AirPrint printers still work — macOS/iOS resolve those via mDNS,
-not the configured DNS server; it's *unicast* internal DNS that breaks.) The flip side:
-with Override OFF, the global nameserver is largely *not* enforced on networks that hand
-out their own DNS — which is why routing roaming filtering through Tailscale is a poor fit.
-Conclusion: leave Override OFF and do roaming ad-filtering with a **NextDNS device
-profile** instead (supports per-SSID/on-demand exceptions Tailscale's tailnet-wide toggle
-can't). To opt a single device out of Tailscale DNS entirely: `tailscale set --accept-dns=false`.
-
-**If you ever DO want self-hosted roaming DNS** (accepting the mini-uptime dependency): AGH can *serve* DoH itself. Enable AGH → Encryption with a TLS cert; Tailscale issues free `.ts.net` certs via `tailscale cert mini.dropbear-bitterling.ts.net`. AGH then serves DoH at `https://mini.dropbear-bitterling.ts.net/dns-query`, which can *replace* NextDNS as the single global DoH nameserver. Adds cert-renewal (~90 day) upkeep and still dies if the mini is down — hence not chosen.
-
-**Reference — mini's tailnet identity:** IP `100.117.214.99`, MagicDNS name `mini.dropbear-bitterling.ts.net`. AGH already listens on all interfaces (`bind_hosts: 0.0.0.0`; `dig @100.117.214.99 doubleclick.net` → `0.0.0.0`), so it's *reachable* over the tailnet — the design simply chooses not to point Tailscale's DNS at it.
-
-**Note on the AGH web UI:** the DNS settings page fields (Upstream / Bootstrap / Fallback / Private reverse DNS servers, EDNS, DNSSEC) are all *outbound*/validation settings, **not** the listen interface. `bind_hosts` (what AGH listens on) lives only in the install wizard and `/Applications/AdGuardHome/AdGuardHome.yaml`.
-
-### Age encryption setup (one-time, mini only)
-
-Push-button rebuild requires the AGH config seed to live in git, encrypted with `age` so the public dotfiles repo doesn't expose secrets.
-
-```bash
-# 1. Generate keypair (only needed once for your identity, ever)
-mkdir -p ~/.config/age && chmod 700 ~/.config/age
-age-keygen -o ~/.config/age/key.txt
-chmod 600 ~/.config/age/key.txt
-
-# 2. Capture the public key
-grep '^# public key:' ~/.config/age/key.txt
-#   → "# public key: age1xxxx...zzzz"
-
-# 3. Push the private key to 1Password as the source of truth
-op item create --category="Secure Note" --title="Age Encryption Key" \
-  --vault=Personal "credential[concealed]=$(cat ~/.config/age/key.txt)"
-
-# 4. Verify the 1Password backup matches local exactly
-diff ~/.config/age/key.txt <(op read 'op://Personal/Age Encryption Key/credential') \
-  && echo "✓ 1Password backup verified"
-
-# 5. Wire chezmoi to the recipient.
-#    `chezmoi init` prompts for the public key on the first run per machine
-#    and caches the answer in `[data].age_recipient` of
-#    ~/.config/chezmoi/chezmoi.toml, so subsequent inits don't re-prompt.
-#    (No need to touch the local key file — `dot_config/private_age/private_key.txt.tmpl`
-#    has been chezmoi-managing it via 1Password since the encryption was set up.)
-
-# 6. Round-trip test
-echo hello | chezmoi encrypt | chezmoi decrypt
-#   → "hello" if the round-trip works
-```
-
-### Snapshot the live AGH config to the encrypted seed
-
-After completing the AGH first-run wizard (or after any config change you want preserved):
-
-```bash
-# Copy the live config (root:wheel mode 600) to a user-readable temp,
-# then let chezmoi add+encrypt it as a managed source file.
-mkdir -p ~/.local/share/adguardhome-seed
-sudo cat /Applications/AdGuardHome/AdGuardHome.yaml > ~/.local/share/adguardhome-seed/AdGuardHome.yaml
-chmod 600 ~/.local/share/adguardhome-seed/AdGuardHome.yaml
-
-chezmoi add --encrypt ~/.local/share/adguardhome-seed/AdGuardHome.yaml
-# → creates dot_local/share/adguardhome-seed/encrypted_private_AdGuardHome.yaml.age in source
-
-dots git add dot_local/share/adguardhome-seed/
-dots git commit -m "chore: snapshot AGH config seed"
-dots git push
-```
-
-### Fresh-machine rebuild flow
-
-```
-1. Bootstrap dotfiles (curl install.sh)
-2. chezmoi init  → prompts; one prompt fetches the age key from 1Password
-3. chezmoi apply → installs age, decrypts seed, runs scripts 02-04:
-                   - 02: installs AGH, copies seed to /Applications, restarts service
-                   - 03: pmset always-on
-                   - 04: AGH is already answering (because seeded), DNS flips to 127.0.0.1
-4. Manual one-off:
-   - Router DHCP: set Static DNS 1 → 192.168.1.185 (one click in Linksys UI)
-   - iCloud Private Relay off (if reusing same Apple ID, already off)
-   - Browser DoH off (per browser, per profile)
-```
-
-## Mac Mini Shoko + Jellyfin Anime
-
-The anime stack — **Shoko Server** (Docker/Colima) → **Shokofin** plugin → **Jellyfin** —
-and its full setup runbook (GUI *and* API procedures, the franchise-grouping setting, and
-the gotchas that bite) live in **[`docs/shoko-jellyfin.md`](docs/shoko-jellyfin.md)**.
-
-Chezmoi automates the infra only: `run_after_05` (Colima VM + Easystore mount),
-`run_after_07` (Shoko container), `run_after_08` (Jellyfin keep-alive). The
-Shoko/Shokofin/library configuration is stateful UI+DB setup and is documented in that
-file rather than codified.
-
-## Mac Mini Reboot & Service Recovery
-
-Rebooting the mini is safe and self-healing, but the recovery path splits by launchd type
-— worth knowing before deciding whether a reboot is acceptable.
-
-| Service | Mechanism | Comes back… |
-|---|---|---|
-| **AdGuard Home** | `/Library/LaunchDaemons/AdGuardHome.plist` (**Daemon**) | At boot, *before* login. LAN DNS outage is only the boot window. |
-| **Colima** (→ Shoko, hbbs/hbbr) | `~/Library/LaunchAgents/com.rishi.colima.plist` (**Agent**) | Only on **login** |
-| **Jellyfin keep-alive** | `~/Library/LaunchAgents/com.rishi.jellyfin.plist` (**Agent**) | Only on **login** |
-| **Showtime Finder** | `~/Library/LaunchAgents/com.rishi.moviefinder.plist` (**Agent**) | Only on **login** |
-
-**The Agents depend on auto-login.** `defaults read /Library/Preferences/com.apple.loginwindow autoLoginUser`
-must return `rishi` — it does today. If auto-login is ever turned off (FileVault being the
-usual cause, since it forces a pre-boot unlock), everything except AGH stays down after an
-unattended reboot. Colima additionally needs `/Volumes/Easystore` mounted or its read-only
-media mount fails.
-
-**Batch reboot-requiring work.** System extensions (`macfuse`, Tailscale) only activate or
-finish uninstalling on reboot — `systemextensionsctl list` showing `[terminated waiting to
-uninstall on reboot]` means a reboot is pending. Install those before rebooting so one
-restart covers them; each reboot costs a whole-house DNS blip.
-
-**Post-reboot verification:**
-```bash
-tailscale status && tailscale serve status   # expect 3 mappings: /showtime, :8111, :8443
-systemextensionsctl list | grep -i tailscale # expect ONE [activated enabled], no stale entries
-colima status && docker ps                   # expect shoko (healthy), hbbs, hbbr
-for p in 8096 8111 5151 3000; do curl -s -o /dev/null -w "$p: %{http_code}\n" --max-time 5 "http://127.0.0.1:$p/"; done
-dig +short @127.0.0.1 doubleclick.net        # 0.0.0.0 = AGH filtering
-ipconfig getifaddr en0                       # 192.168.1.185 = DHCP reservation held
-```
-
-**False alarm: Showtime (5151) reads DOWN right after boot.** The `bun` process under
-`com.rishi.moviefinder.plist` binds the port before it can serve, so `curl` returns
-`HTTP 000` for a few seconds while `lsof -nP -iTCP:5151 -sTCP:LISTEN` already shows it
-listening. Re-test before concluding it failed. (It binds `*:5151` on IPv6 but answers
-IPv4, IPv6, and `localhost` alike once ready.)
-
-**Tailscale after a version change may need one GUI click.** If `tailscale status` says
-`Tailscale is stopped` or the CLI errors with `Tailscale.CLIError error 1`, relaunching
-via `open -a Tailscale` is often not enough — the menu-bar app wants a Connect / extension
-permission confirmation. A reboot that clears stale extensions has resolved this; otherwise
-click it at the machine.
+- [`docs/mac-mini.md`](docs/mac-mini.md) — AdGuard Home setup and manual checklist, "LAN devices aren't being filtered" troubleshooting, the decided LAN-vs-roaming DNS design (do **not** route AGH over Tailscale; keep Tailscale Override DNS off), the age-encrypted AGH seed, fresh-machine rebuild, reboot/service recovery with post-reboot checks, and per-script details.
+- [`docs/shoko-jellyfin.md`](docs/shoko-jellyfin.md) — the Shoko → Shokofin → Jellyfin anime stack.
 
 ## Testing
 
