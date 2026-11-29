@@ -1,6 +1,13 @@
 {
   "colorScheme": "dark",
   "toolPermission": "proceed-in-sandbox",
+{{- if .personal }}
+  "permissions": {
+    "allow": [
+      "mcp(tirith/*)"
+    ]
+  },
+{{- end }}
   "statusLine": {
     "type": "command",
 {{- if eq .chezmoi.os "windows" }}
