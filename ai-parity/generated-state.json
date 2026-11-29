@@ -1,6 +1,6 @@
 {
   "format": "ai-parity-generated-state",
-  "generation_id": "59d40bfed96cf04a35c04fdc8432e14b309067ad2d2f79c7e66262e9c9e35a6d",
+  "generation_id": "99565a61602ce1811920b9b811ad01fd490bb107816bf068f5552b1eccc84a82",
   "generator_inputs": {
     "engine_sha256": "ebebaf96041867bc701fa7491c93cf5ecaf7b54b1723272027e729e695678074",
     "manifest_sha256": "d071066d1646b9e8a4c4d866cf519578ebe3ba64b04a5539d96ce7be35dfc730",
@@ -467,12 +467,12 @@
     "dot_agents/skills/rex-servers/SKILL.md": {
       "artifact": "rex-servers",
       "canonical": "ai-parity/shared/skills/rex-servers",
-      "canonical_digest": "4d17a1e74a1dce41b2d69b0d472a721426bdf6ff4ed653fa25a67194030eed50",
+      "canonical_digest": "4536d7f473256c5e1d3dd590adfd47c57cfb702d74779aaed2aeae422956d37e",
       "deployed_mode": 420,
-      "sha256": "975df7c58db8913a5065e37df794da94bda4cb5365a6186e08f36f51c21dabb7",
+      "sha256": "2b851dd5ef757ae90e5573f18d17dd38bc12ed672eaa1b29d3b42ed576cd32a9",
       "side": "codex",
       "source": "ai-parity/shared/skills/rex-servers/SKILL.md",
-      "source_digest": "2a28b4f02e48491e7278219bcc6eb3db2d7e38328ac0e43a5a869dd7657db243",
+      "source_digest": "e1bed27ee47ebb1061fcd8c4ad8d30291b1dde3602900151590b5d13c0ae8b9b",
       "source_mode": 420
     },
     "dot_agents/skills/scientific-figures/SKILL.md": {
@@ -829,12 +829,12 @@
     "dot_claude/skills/rex-servers/SKILL.md": {
       "artifact": "rex-servers",
       "canonical": "ai-parity/shared/skills/rex-servers",
-      "canonical_digest": "4d17a1e74a1dce41b2d69b0d472a721426bdf6ff4ed653fa25a67194030eed50",
+      "canonical_digest": "4536d7f473256c5e1d3dd590adfd47c57cfb702d74779aaed2aeae422956d37e",
       "deployed_mode": 420,
-      "sha256": "975df7c58db8913a5065e37df794da94bda4cb5365a6186e08f36f51c21dabb7",
+      "sha256": "2b851dd5ef757ae90e5573f18d17dd38bc12ed672eaa1b29d3b42ed576cd32a9",
       "side": "claude",
       "source": "ai-parity/shared/skills/rex-servers/SKILL.md",
-      "source_digest": "2a28b4f02e48491e7278219bcc6eb3db2d7e38328ac0e43a5a869dd7657db243",
+      "source_digest": "e1bed27ee47ebb1061fcd8c4ad8d30291b1dde3602900151590b5d13c0ae8b9b",
       "source_mode": 420
     },
     "dot_claude/skills/scientific-figures/SKILL.md": {

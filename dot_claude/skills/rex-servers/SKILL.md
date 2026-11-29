@@ -124,9 +124,13 @@ rex config reload             # make the running server re-read init.lua (local 
 ## ShellSage (`ssage`) inside Rex
 
 ShellSage reads terminal history only via `tmux capture-pane` when `$TMUX` is set. In a
-Rex pane (outside tmux) the `ssage()` zsh wrapper pipes `rex capture` output in as
-context instead. `--pid current|all|<block>` works as under tmux; `SSAGE_REX_LINES`
-caps lines per pane (default 2000). Explicit pipes and tmux panes pass straight through.
+Rex pane (outside tmux) the `ssage()` zsh wrapper finds `rex` on `PATH` or in the app
+bundle, pipes `rex capture` output in as context, consumes `--pid` (`current`, `all`, or
+`<block>`) and `--history_lines` locally (`SSAGE_REX_LINES` defaults the per-pane cap to
+2000), passes `--history_lines 0` to `ssage`, and resolves LLM API keys via
+`op run --env-file=~/.config/llm/secrets.env.op` when that file exists (mirroring
+`llm()`). Explicit pipes and `tmux` sessions pass straight through (still wrapped in
+`op run` on personal machines), while `-h`/`--help`/`--v` bypass both `rex` and `op`.
 
 If `ssage` dies with **`bad interpreter: …/uv/tools/shell-sage/bin/python3`**, Homebrew
 removed the Python its venv was built on. Fix:

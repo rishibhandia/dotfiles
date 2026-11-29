@@ -1233,44 +1233,130 @@ alias take='mkcd'
 
 # =============================================================================
 # ssage in Rex — ShellSage only reads tmux scrollback ($TMUX), so in a Rex
-# pane outside tmux it would see no history. Pipe the pane's scrollback in
-# via `rex capture` instead; ShellSage adds piped stdin to its context.
-# SSAGE_REX_LINES caps the lines sent per pane (default 2000, tmux's
-# history-limit). --pid works as under tmux: current (default), all (every
-# pane in this tab), or a Rex block ID/label from `rex block ls`.
-# Explicit pipes (`cmd | ssage ...`) and tmux panes are left untouched.
+# pane it would see no history, and its API keys live in 1Password
+# (~/.config/llm/secrets.env.op, same as llm() above). Pipe the pane's
+# scrollback in via `rex capture`, consume --pid/--history_lines locally, pass
+# --history_lines 0 to ssage, and resolve credentials with `op run`.
+# SSAGE_REX_LINES caps the lines sent per pane (default 2000). --pid accepts
+# current (default), all (every pane in this tab), or a Rex block ID/label.
+# Explicit pipes (`cmd | ssage ...`) and tmux sessions pass straight through.
 # =============================================================================
+_ssage_rex_bin() {
+    if (( $+commands[rex] )); then
+        printf '%s\n' "$commands[rex]"
+        return 0
+    fi
+    local candidate
+    for candidate in \
+        "$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex" \
+        "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex"; do
+        if [[ -x "$candidate" ]]; then
+            printf '%s\n' "$candidate"
+            return 0
+        fi
+    done
+    return 1
+}
+
 _ssage_rex_pane() {
-    rex capture -b "$1" --trim --unwrap 2>/dev/null | tail -n "${SSAGE_REX_LINES:-2000}"
+    local rex_bin=$1 block=$2 lines=$3
+    "$rex_bin" capture -b "$block" --trim --unwrap 2>/dev/null | tail -n "$lines"
 }
 
 _ssage_rex_context() {
-    local pid=$1 win b
+    local rex_bin=$1 pid=$2 lines=$3 win b
     case "$pid" in
-        current) _ssage_rex_pane "$REX_BLOCK" ;;
+        current) _ssage_rex_pane "$rex_bin" "$REX_BLOCK" "$lines" ;;
         all)
-            win=$(rex block inspect "$REX_BLOCK" --json 2>/dev/null | jq -r '.block.window_id')
-            for b in $(rex block ls -w "$win" -q --short=false 2>/dev/null); do
+            win=$("$rex_bin" block inspect "$REX_BLOCK" --json 2>/dev/null | jq -r '.block.window_id // empty')
+            [[ -z "$win" ]] && return 0
+            for b in ${(f)"$("$rex_bin" block ls -w "$win" -q --short=false 2>/dev/null)"}; do
+                [[ -z "$b" ]] && continue
                 printf '<pane id=%s%s>\n' "$b" "$([[ $b == "$REX_BLOCK" ]] && echo ' active')"
-                _ssage_rex_pane "$b"
+                _ssage_rex_pane "$rex_bin" "$b" "$lines"
                 printf '</pane>\n'
             done ;;
-        *) _ssage_rex_pane "$pid" ;;
+        *) _ssage_rex_pane "$rex_bin" "$pid" "$lines" ;;
     esac
 }
 
+_ssage_exec() {
+    local ssage_bin secrets_file="${XDG_CONFIG_HOME:-$HOME/.config}/llm/secrets.env.op"
+    ssage_bin="$(whence -p ssage)"
+    if [[ -z "$ssage_bin" ]]; then
+        echo "Error: ssage not found" >&2
+        return 1
+    fi
+
+    local arg
+    for arg in "$@"; do
+        case "$arg" in
+            -h|--help|--v)
+                "$ssage_bin" "$@"
+                return $?
+                ;;
+        esac
+    done
+
+    # Non-personal machines do not deploy secrets.env.op and continue to use
+    # ssage's normal environment/config key resolution.
+    if [[ ! -r "$secrets_file" ]]; then
+        "$ssage_bin" "$@"
+        return $?
+    fi
+
+    if ! (( $+commands[op] )); then
+        echo "Error: 1Password CLI not found; cannot resolve ssage API keys" >&2
+        return 1
+    fi
+
+    command op run --env-file="$secrets_file" -- "$ssage_bin" "$@"
+}
+
 ssage() {
-    if [[ -n "${REX_BLOCK:-}" && -z "${TMUX:-}" && -t 0 ]] && (( $+commands[rex] )); then
-        local pid=current i
-        for (( i = 1; i <= $#; i++ )); do
-            case "${@[i]}" in
-                --pid) pid="${@[i+1]}" ;;
-                --pid=*) pid="${@[i]#--pid=}" ;;
+    local arg
+    for arg in "$@"; do
+        case "$arg" in
+            -h|--help|--v)
+                _ssage_exec "$@"
+                return $?
+                ;;
+        esac
+    done
+
+    local rex_bin
+    if [[ -n "${REX_BLOCK:-}" && -z "${TMUX:-}" && -t 0 ]] && rex_bin="$(_ssage_rex_bin)"; then
+        local pid=current lines="${SSAGE_REX_LINES:-2000}" args=()
+        while (( $# )); do
+            case "$1" in
+                --pid)
+                    shift
+                    (( $# )) && pid="$1"
+                    ;;
+                --pid=*)
+                    pid="${1#--pid=}"
+                    ;;
+                --history_lines)
+                    shift
+                    (( $# )) && lines="$1"
+                    ;;
+                --history_lines=*)
+                    lines="${1#--history_lines=}"
+                    ;;
+                *)
+                    args+=("$1")
+                    ;;
             esac
+            (( $# )) && shift
         done
-        _ssage_rex_context "$pid" | command ssage "$@"
+        if [[ "$lines" == "0" ]]; then
+            _ssage_exec --history_lines 0 "${args[@]}"
+        else
+            [[ "$lines" != <-> ]] && lines="${SSAGE_REX_LINES:-2000}"
+            _ssage_rex_context "$rex_bin" "$pid" "$lines" | _ssage_exec --history_lines 0 "${args[@]}"
+        fi
     else
-        command ssage "$@"
+        _ssage_exec "$@"
     fi
 }
 
