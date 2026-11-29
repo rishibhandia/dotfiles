@@ -361,4 +361,28 @@ if (Get-Command psmux -ErrorAction SilentlyContinue) {
 {{- end }}
 }
 
+# -----------------------------------------------------------------------------
+# Antigravity (agy) global skills & plugins junctions (Windows)
+# Unix uses chezmoi symlink_ templates; Windows ignores those in .chezmoiignore
+# because os.Symlink requires Developer Mode / admin privileges. NTFS junctions
+# work for standard unprivileged users.
+# -----------------------------------------------------------------------------
+$agyConfigDir = Join-Path $HOME ".gemini\config"
+$agySkillsLink = Join-Path $agyConfigDir "skills"
+$agySkillsTarget = Join-Path $HOME ".agents\skills"
+if ((Test-Path $agySkillsTarget) -and -not (Test-Path $agySkillsLink)) {
+    New-Item -ItemType Directory -Force -Path $agyConfigDir | Out-Null
+    New-Item -ItemType Junction -Path $agySkillsLink -Target $agySkillsTarget | Out-Null
+    Write-Success "Linked Antigravity skills junction -> $agySkillsTarget"
+}
+
+$agyPluginsDir = Join-Path $agyConfigDir "plugins"
+$agyAdhdLink = Join-Path $agyPluginsDir "i-have-adhd"
+$agyAdhdTarget = Join-Path '{{ .chezmoi.sourceDir }}' "i-have-adhd"
+if ((Test-Path $agyAdhdTarget) -and -not (Test-Path $agyAdhdLink)) {
+    New-Item -ItemType Directory -Force -Path $agyPluginsDir | Out-Null
+    New-Item -ItemType Junction -Path $agyAdhdLink -Target $agyAdhdTarget | Out-Null
+    Write-Success "Linked Antigravity i-have-adhd junction -> $agyAdhdTarget"
+}
+
 {{ end -}}

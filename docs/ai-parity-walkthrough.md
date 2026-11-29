@@ -34,7 +34,7 @@ dot_codex/**                        ┘
         ▼
 ~/.claude/skills/**   ~/.agents/skills/**   ~/.codex/**
                               ▲
-                              │  read directly via ~/.gemini/config/skills.json
+                              │  symlinked via ~/.gemini/config/skills (junction on Windows)
                       Antigravity (agy) — also includes contracts/AGENTS.md via
                                           dot_gemini/config/rules/AGENTS.md.tmpl
 ```

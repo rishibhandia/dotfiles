@@ -23,7 +23,7 @@ dots ai sync --write              # Render canonical AI sources into chezmoi sou
 | `ai-parity/adapters/**` | Codex/shared `SKILL.md` overrides, `agents/openai.yaml`, Codex-only skills (`pdf`, `verify`, `learned-patterns`) | **Yes** (then `dots ai sync --write`) |
 | `ai-parity/contracts/**` | Shared `AGENTS.md`, Codex profiles, rules, and agents (`reviewer`, `debugger`, `git-commit`) | **Yes** (then `dots ai sync --write`) |
 | `dot_codex/**`, `dot_agents/**`, migrated `dot_claude/skills/*` | Compiled parity outputs | **Never** (use `dots ai propose` for reverse intake) |
-| `dot_gemini/config/**` | Antigravity (`agy`) global config: `skills.json` → `~/.agents/skills`, `rules/AGENTS.md.tmpl` → `contracts/AGENTS.md`, personal `mcp_config.json.tmpl`, pinned `plugins.json.tmpl` (`i-have-adhd`), `hooks.json.tmpl` + Python `PreToolUse` hooks | **Yes** |
+| `dot_gemini/config/**` | Antigravity (`agy`) global config: `symlink_skills.tmpl` → `~/.agents/skills`, `plugins/symlink_i-have-adhd.tmpl` → pinned submodule (NTFS junctions on Windows), `rules/AGENTS.md.tmpl` → `contracts/AGENTS.md`, personal `mcp_config.json.tmpl`, `hooks.json.tmpl` + Python `PreToolUse` hooks | **Yes** |
 | `dot_gemini/antigravity-cli/create_settings.json.tmpl` | Fresh-machine `agy` CLI settings seed (`create_` never overwrites existing machines) | **Yes** |
 | `dot_claude/**` (non-migrated) | Legacy Claude-only config, agents, and `planned` skills | Only on explicit Claude request |
 

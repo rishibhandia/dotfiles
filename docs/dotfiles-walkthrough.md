@@ -262,11 +262,11 @@ key and secret-bearing templates are ignore-gated.
   and the portable `~/.agents/skills/` tree with `agents/openai.yaml`
   interface files.
 - **`dot_gemini/`** — Antigravity (`agy`) global customizations under
-  `~/.gemini/config/`: `skills.json` pointing directly at `~/.agents/skills`
-  (zero-duplication 3-way skill parity), `rules/AGENTS.md.tmpl` including
+  `~/.gemini/config/`: `symlink_skills.tmpl` pointing directly at `~/.agents/skills`
+  (zero-duplication 3-way skill parity; NTFS junction on Windows), `rules/AGENTS.md.tmpl` including
   `ai-parity/contracts/AGENTS.md`, `.personal`-gated `mcp_config.json.tmpl`
-  (`tirith`, `superlogical`), `plugins.json.tmpl` pinning the
-  `i-have-adhd` submodule, `hooks.json.tmpl` + Python `PreToolUse` hooks
+  (`tirith`, `superlogical`), `plugins/symlink_i-have-adhd.tmpl` pinning the
+  `i-have-adhd` submodule (junction on Windows), `hooks.json.tmpl` + Python `PreToolUse` hooks
   (`block_arbitrary_docs.py`, `tirith_check.py`), and a fresh-machine
   `antigravity-cli/create_settings.json.tmpl` seed.
 - Ownership rules, commands, and recovery: see

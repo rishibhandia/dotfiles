@@ -40,6 +40,10 @@
 # uv/uvx binaries get locked on Windows; install via uv's own installer instead
 .local/bin/uv.exe
 .local/bin/uvx.exe
+# Chezmoi symlink_ requires Developer Mode / admin on Windows; Windows uses NTFS
+# directory junctions in run_once_after_01-install-cli-tools.ps1.tmpl instead.
+.gemini/config/skills
+.gemini/config/plugins/i-have-adhd
 {{ end }}
 
 # =============================================================================
