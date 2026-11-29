@@ -333,7 +333,7 @@ If you do need to know a self-updating app's real version, ask the app, not brew
 | `ai-parity/manifest.toml` | Ownership, mappings, render policy, review acknowledgements |
 | Non-migrated `dot_claude/**` | Legacy Claude-owned source (still edited directly) |
 
-**Generated — never hand-edit:** `dot_codex/**`, `dot_agents/**`, `ai-parity/generated-state.json`, and these migrated `dot_claude/skills/` roots: `git-commit`, `keynote`, `llm-pdf-processing`, `matlab`, `matlab-runner`, `pdf-chunk`, `rex-servers`, `scientific-figures`, `smolvm-sandbox`, `zotero`. Two Claude-owned sources are additionally *rendered* to Codex (edit the Claude side, then sync): `dot_claude/skills/gemini-billing-blocks` and `dot_claude/skills/learned` (→ `dot_agents/skills/learned-patterns/references`). If a useful edit already landed in a rendered target, import it with `dots ai propose` — do not treat the rendered file as source.
+**Generated — never hand-edit:** `dot_codex/**`, `dot_agents/**`, `ai-parity/generated-state.json`, and these migrated `dot_claude/skills/` roots: `git-commit`, `keynote`, `llm-pdf-processing`, `matlab`, `matlab-runner`, `pdf-chunk`, `rex-servers`, `scientific-figures`, `smolvm-sandbox`, `socratic-tutor`, `zotero`. Two Claude-owned sources are additionally *rendered* to Codex (edit the Claude side, then sync): `dot_claude/skills/gemini-billing-blocks` and `dot_claude/skills/learned` (→ `dot_agents/skills/learned-patterns/references`). If a useful edit already landed in a rendered target, import it with `dots ai propose` — do not treat the rendered file as source.
 
 **Quick decision guide:** shared behavior → `shared/`; tool-specific expression → `adapters/`; Codex-native config → `contracts/`; legacy Claude skill → its `dot_claude/` path; edit found in rendered output → proposal; runtime memory worth keeping → `dots ai memories scan` then curate.
 
@@ -388,7 +388,7 @@ Skills are synced via chezmoi to `~/.claude/skills/`. Included skills, by catego
 
 **macOS app integrations (darwin-only via `.chezmoiignore`):** `things` (Things 3), `fantastical` (calendar), `keynote` (presentations; **also personal-only**)
 
-**Parity-generated skills:** `git-commit`, `keynote`, `llm-pdf-processing`, `matlab`, `matlab-runner`, `pdf-chunk`, `rex-servers`, `scientific-figures`, `smolvm-sandbox`, and `zotero` are rendered from `ai-parity/shared/skills/` — edit the canonical source (and adapter, if any), then `dots ai sync --write`. See "AI Parity" above.
+**Parity-generated skills:** `git-commit`, `keynote`, `llm-pdf-processing`, `matlab`, `matlab-runner`, `pdf-chunk`, `rex-servers`, `scientific-figures`, `smolvm-sandbox`, `socratic-tutor`, and `zotero` are rendered from `ai-parity/shared/skills/` — edit the canonical source (and adapter, if any), then `dots ai sync --write`. See "AI Parity" above.
 
 **Adding more skills from the marketplace:**
 ```

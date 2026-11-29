@@ -1,9 +1,9 @@
 {
   "format": "ai-parity-generated-state",
-  "generation_id": "99565a61602ce1811920b9b811ad01fd490bb107816bf068f5552b1eccc84a82",
+  "generation_id": "5bc2fa65bd0385761057359e0cc1463d29bbcbf144a7365e398b2c750e8bf4f2",
   "generator_inputs": {
     "engine_sha256": "ebebaf96041867bc701fa7491c93cf5ecaf7b54b1723272027e729e695678074",
-    "manifest_sha256": "d071066d1646b9e8a4c4d866cf519578ebe3ba64b04a5539d96ce7be35dfc730",
+    "manifest_sha256": "9502ae28bfd76b6b2f8f71decfbadd59cb7d472c63ce24f0b5de257a63b6ab21",
     "schemas_sha256": "33b5c6cc4c6a44a35ddf1ee205308857c2b651920ae21d7e93184ae9d22ed728"
   },
   "generator_version": 3,
@@ -524,6 +524,25 @@
       "source_digest": "39cf2f4c705c626bb645686d64e4f934bf180927f5664974bb466310ae99f616",
       "source_mode": 420
     },
+    "dot_agents/skills/socratic-tutor/SKILL.md": {
+      "artifact": "socratic-tutor",
+      "canonical": "ai-parity/shared/skills/socratic-tutor",
+      "canonical_digest": "eb51960f9f1e48c64f6840df39bb3a37d64a1bef0ebc1514ee9dfbe2b743acde",
+      "deployed_mode": 420,
+      "sha256": "9190b68440ad99be4d865c63b87939f23a362efac0776c5a67c93d1498bb5e37",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/socratic-tutor/SKILL.md",
+      "source_digest": "60459cc4c3a80f551b5cdc04121a54c5f94e0c22134e7d26b964877675887e6f",
+      "source_mode": 420
+    },
+    "dot_agents/skills/socratic-tutor/agents/openai.yaml": {
+      "artifact": "socratic-tutor-codex-interface",
+      "deployed_mode": 420,
+      "sha256": "a1871ef08287006aef993ab70f4070a798c35c8855eebf6159e6e4fd99f7f0d3",
+      "source": "ai-parity/adapters/skills/socratic-tutor/agents/openai.yaml",
+      "source_digest": "1ec98f9ac06f31cbeac208fa7e9dfa1956a44edbf131e6e3d514e1bb2b391756",
+      "source_mode": 420
+    },
     "dot_agents/skills/verify/SKILL.md": {
       "artifact": "verify-skill-adapter",
       "deployed_mode": 420,
@@ -868,6 +887,17 @@
       "side": "claude",
       "source": "ai-parity/shared/skills/smolvm-sandbox/SKILL.md",
       "source_digest": "e82acf9278b063939680a08745afad74d9151f495e547cf3feffa7215fd76d0d",
+      "source_mode": 420
+    },
+    "dot_claude/skills/socratic-tutor/SKILL.md": {
+      "artifact": "socratic-tutor",
+      "canonical": "ai-parity/shared/skills/socratic-tutor",
+      "canonical_digest": "eb51960f9f1e48c64f6840df39bb3a37d64a1bef0ebc1514ee9dfbe2b743acde",
+      "deployed_mode": 420,
+      "sha256": "9190b68440ad99be4d865c63b87939f23a362efac0776c5a67c93d1498bb5e37",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/socratic-tutor/SKILL.md",
+      "source_digest": "60459cc4c3a80f551b5cdc04121a54c5f94e0c22134e7d26b964877675887e6f",
       "source_mode": 420
     },
     "dot_claude/skills/zotero/SKILL.md": {

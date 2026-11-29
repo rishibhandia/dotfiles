@@ -171,6 +171,21 @@ side = "codex"
 destination = "dot_agents/skills/git-commit"
 mode = "tree-copy"
 
+[[shared_artifacts]]
+name = "socratic-tutor"
+canonical = "ai-parity/shared/skills/socratic-tutor"
+import_mode = "direct"
+
+[[shared_artifacts.targets]]
+side = "claude"
+destination = "dot_claude/skills/socratic-tutor"
+mode = "tree-copy"
+
+[[shared_artifacts.targets]]
+side = "codex"
+destination = "dot_agents/skills/socratic-tutor"
+mode = "tree-copy"
+
 [[artifacts]]
 name = "global-agents"
 source = "ai-parity/contracts/AGENTS.md"
@@ -277,6 +292,12 @@ mode = "copy"
 name = "git-commit-codex-interface"
 source = "ai-parity/adapters/skills/git-commit/agents/openai.yaml"
 destination = "dot_agents/skills/git-commit/agents/openai.yaml"
+mode = "copy"
+
+[[artifacts]]
+name = "socratic-tutor-codex-interface"
+source = "ai-parity/adapters/skills/socratic-tutor/agents/openai.yaml"
+destination = "dot_agents/skills/socratic-tutor/agents/openai.yaml"
 mode = "copy"
 
 [[reviews]]
@@ -389,6 +410,9 @@ name = "skill-creator"
 mode = "planned"
 [[skills]]
 name = "smolvm-sandbox"
+mode = "shared-explicit-pilot"
+[[skills]]
+name = "socratic-tutor"
 mode = "shared-explicit-pilot"
 [[skills]]
 name = "tdd"

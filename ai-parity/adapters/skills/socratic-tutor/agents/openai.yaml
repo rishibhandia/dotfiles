@@ -1,0 +1,4 @@
+interface:
+  display_name: "Socratic Tutor"
+  short_description: "Guide learning to mastery through Socratic questioning"
+  default_prompt: "Use $socratic-tutor to quiz and tutor me to mastery on this topic."

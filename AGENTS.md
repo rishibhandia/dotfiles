@@ -19,7 +19,7 @@ dots ai sync --write              # Render canonical AI sources into chezmoi sou
 
 | Path | Role | Edit directly? |
 |---|---|---|
-| `ai-parity/shared/**` | Canonical cross-tool skills (`git-commit`, `keynote`, `llm-pdf-processing`, `matlab`, `matlab-runner`, `pdf-chunk`, `scientific-figures`, `smolvm-sandbox`, `zotero`) | **Yes** (then `dots ai sync --write`) |
+| `ai-parity/shared/**` | Canonical cross-tool skills (`git-commit`, `keynote`, `llm-pdf-processing`, `matlab`, `matlab-runner`, `pdf-chunk`, `rex-servers`, `scientific-figures`, `smolvm-sandbox`, `socratic-tutor`, `zotero`) | **Yes** (then `dots ai sync --write`) |
 | `ai-parity/adapters/**` | Codex/shared `SKILL.md` overrides, `agents/openai.yaml`, Codex-only skills (`pdf`, `verify`, `learned-patterns`) | **Yes** (then `dots ai sync --write`) |
 | `ai-parity/contracts/**` | Shared `AGENTS.md`, Codex profiles, rules, and agents (`reviewer`, `debugger`, `git-commit`) | **Yes** (then `dots ai sync --write`) |
 | `dot_codex/**`, `dot_agents/**`, migrated `dot_claude/skills/*` | Compiled parity outputs | **Never** (use `dots ai propose` for reverse intake) |
