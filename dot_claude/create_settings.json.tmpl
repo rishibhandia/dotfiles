@@ -27,9 +27,9 @@
           {
             "type": "command",
 {{- if eq .chezmoi.os "windows" }}
-            "command": "powershell -NoProfile -Command \"$d=[Console]::In.ReadToEnd()|ConvertFrom-Json; $f=[string]$d.tool_input.file_path; if($f -match '\\.(md|txt)$' -and $f -notmatch '(README|CLAUDE|AGENTS|CONTRIBUTING|SKILL|MEMORY)\\.(md|txt)$' -and $f -notmatch '[/\\\\](skills|memory)[/\\\\]'){[Console]::Error.WriteLine('[Hook] BLOCKED: arbitrary documentation file: ' + $f + '. Use README.md, CLAUDE.md, AGENTS.md, or CONTRIBUTING.md instead.'); exit 2}\""
+            "command": "powershell -NoProfile -Command \"$d=[Console]::In.ReadToEnd()|ConvertFrom-Json; $f=[string]$d.tool_input.file_path; if($f -match '\\.(md|txt)$' -and $f -notmatch '(README|CLAUDE|AGENTS|CONTRIBUTING|SKILL|MEMORY)\\.(md|txt)$' -and $f -notmatch '[/\\\\](skills|memory|docs)[/\\\\]'){[Console]::Error.WriteLine('[Hook] BLOCKED: arbitrary documentation file: ' + $f + '. Use README.md, CLAUDE.md, AGENTS.md, or CONTRIBUTING.md instead.'); exit 2}\""
 {{- else }}
-            "command": "input=$(cat); file_path=$(printf '%s' \"$input\" | jq -r '.tool_input.file_path // \"\"'); case \"$file_path\" in *.md|*.txt) case \"$file_path\" in *README.md|*CLAUDE.md|*AGENTS.md|*CONTRIBUTING.md|*SKILL.md|*MEMORY.md|*/skills/*|*/memory/*) ;; *) echo \"[Hook] BLOCKED: arbitrary documentation file: $file_path. Use README.md, CLAUDE.md, AGENTS.md, or CONTRIBUTING.md instead.\" >&2; exit 2 ;; esac ;; esac"
+            "command": "input=$(cat); file_path=$(printf '%s' \"$input\" | jq -r '.tool_input.file_path // \"\"'); case \"$file_path\" in *.md|*.txt) case \"$file_path\" in *README.md|*CLAUDE.md|*AGENTS.md|*CONTRIBUTING.md|*SKILL.md|*MEMORY.md|*/skills/*|*/memory/*|*/docs/*) ;; *) echo \"[Hook] BLOCKED: arbitrary documentation file: $file_path. Use README.md, CLAUDE.md, AGENTS.md, or CONTRIBUTING.md instead.\" >&2; exit 2 ;; esac ;; esac"
 {{- end }}
           }
         ]

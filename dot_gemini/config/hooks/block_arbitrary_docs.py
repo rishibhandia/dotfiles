@@ -2,7 +2,8 @@
 
 Mirrors the Claude Code Write guardrail in dot_claude/create_settings.json.tmpl,
 while allowing Antigravity's own artifact directory (artifactDirectoryPath /
-.gemini/antigravity*/brain/), skills/, memory/, rules/, and standard doc names.
+.gemini/antigravity*/brain/), skills/, memory/, rules/, docs/, and standard doc
+names.
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ ALLOWED_NAMES = re.compile(
     r"^(README|CLAUDE|AGENTS|GEMINI|CONTRIBUTING|SKILL|MEMORY)\.(md|txt)$",
     re.IGNORECASE,
 )
-ALLOWED_DIR_SEGMENTS = {"skills", "memory", "rules"}
+ALLOWED_DIR_SEGMENTS = {"skills", "memory", "rules", "docs"}
 BRAIN_MARKER = re.compile(
     r"[/\\]\.gemini[/\\]antigravity(?:-cli|-ide)?[/\\]brain[/\\]",
     re.IGNORECASE,
