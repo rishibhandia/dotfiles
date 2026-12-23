@@ -5,7 +5,7 @@ description: TypeScript and JavaScript coding patterns — immutability, error h
 
 # TypeScript / JavaScript Skill
 
-Coding patterns extracted from the global CLAUDE.md so they only load when actually working in TS/JS.
+On-demand TypeScript and JavaScript coding patterns for Node.js, React, Next.js, and API codebases.
 
 ## Immutability (CRITICAL)
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Word Toolkit (.docx)"
+  short_description: "Inspect, create, edit, and convert Word .docx files"
+  default_prompt: "Use $docx to inspect, create, edit, or convert this Word document safely."

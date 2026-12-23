@@ -1,21 +1,29 @@
 ---
 name: things
-description: Task management with Things 3 on macOS. Create todos with checklists, manage projects, check today's tasks, search, and navigate views. Triggers on "add to things", "my todos", "what's on my list", "create task", "add project".
+description: Task management with Things 3 on macOS. Create todos with checklists, manage projects, check today's tasks, search, and navigate views. Triggers on "add to things", "my todos", "what's on my list", "create task", "add project". macOS only; requires Things 3.
 ---
 
 # Things 3 Task Management
 
 macOS-only skill for managing tasks in Things 3. Reading uses AppleScript; writing uses the Things URL scheme.
 
+## Resolve the bundled scripts
+
+Set `THINGS_SKILL_DIR` to the directory containing this `SKILL.md` (use the exact path supplied by the current agent environment; do not assume a Claude- or Codex-specific home directory). Invoke scripts with `bash` because deployed skill scripts are non-executable (`0644`).
+
+```bash
+THINGS_SKILL_DIR="/absolute/path/to/things"
+```
+
 ## Creating Tasks
 
 ```bash
-scripts/add_todo.sh "Buy groceries"
-scripts/add_todo.sh "Review PR" --deadline tomorrow
-scripts/add_todo.sh "Call John" --when today --list "Work"
-scripts/add_todo.sh "Big task" --notes "Details here" --tags "urgent,work"
-scripts/add_todo.sh "Sprint task" --list "App Redesign" --heading "Sprint 1"
-scripts/add_todo.sh "Grocery run" --checklist "Milk,Eggs,Bread" --when today
+bash "$THINGS_SKILL_DIR/scripts/add_todo.sh" "Buy groceries"
+bash "$THINGS_SKILL_DIR/scripts/add_todo.sh" "Review PR" --deadline tomorrow
+bash "$THINGS_SKILL_DIR/scripts/add_todo.sh" "Call John" --when today --list "Work"
+bash "$THINGS_SKILL_DIR/scripts/add_todo.sh" "Big task" --notes "Details here" --tags "urgent,work"
+bash "$THINGS_SKILL_DIR/scripts/add_todo.sh" "Sprint task" --list "App Redesign" --heading "Sprint 1"
+bash "$THINGS_SKILL_DIR/scripts/add_todo.sh" "Grocery run" --checklist "Milk,Eggs,Bread" --when today
 ```
 
 | Parameter | Description |
@@ -31,10 +39,10 @@ scripts/add_todo.sh "Grocery run" --checklist "Milk,Eggs,Bread" --when today
 ## Creating Projects
 
 ```bash
-scripts/add_project.sh "New Website"
-scripts/add_project.sh "Q1 Goals" --area "Work"
-scripts/add_project.sh "Home Renovation" --deadline 2026-06-01 --notes "Budget: $10k"
-scripts/add_project.sh "Q2 Planning" --when 2026-05-01
+bash "$THINGS_SKILL_DIR/scripts/add_project.sh" "New Website"
+bash "$THINGS_SKILL_DIR/scripts/add_project.sh" "Q1 Goals" --area "Work"
+bash "$THINGS_SKILL_DIR/scripts/add_project.sh" "Home Renovation" --deadline 2026-06-01 --notes "Budget: $10k"
+bash "$THINGS_SKILL_DIR/scripts/add_project.sh" "Q2 Planning" --when 2026-05-01
 ```
 
 | Parameter | Description |
@@ -58,24 +66,24 @@ Fields are omitted when not set.
 ### Today's Tasks
 
 ```bash
-scripts/get_today.sh
-scripts/get_today.sh --limit 5
+bash "$THINGS_SKILL_DIR/scripts/get_today.sh"
+bash "$THINGS_SKILL_DIR/scripts/get_today.sh" --limit 5
 ```
 
 ### Inbox
 
 ```bash
-scripts/get_inbox.sh
-scripts/get_inbox.sh --limit 10
+bash "$THINGS_SKILL_DIR/scripts/get_inbox.sh"
+bash "$THINGS_SKILL_DIR/scripts/get_inbox.sh" --limit 10
 ```
 
 ### Search
 
 ```bash
-scripts/search.sh "meeting"
-scripts/search.sh "deadline" --limit 5
-scripts/search.sh "old task" --all          # include completed & cancelled
-scripts/search.sh "report" --all --limit 10
+bash "$THINGS_SKILL_DIR/scripts/search.sh" "meeting"
+bash "$THINGS_SKILL_DIR/scripts/search.sh" "deadline" --limit 5
+bash "$THINGS_SKILL_DIR/scripts/search.sh" "old task" --all          # include completed & cancelled
+bash "$THINGS_SKILL_DIR/scripts/search.sh" "report" --all --limit 10
 ```
 
 | Parameter | Description |
@@ -86,29 +94,29 @@ scripts/search.sh "report" --all --limit 10
 ### List Projects
 
 ```bash
-scripts/get_projects.sh
+bash "$THINGS_SKILL_DIR/scripts/get_projects.sh"
 ```
 
 ### List Areas
 
 ```bash
-scripts/get_areas.sh
+bash "$THINGS_SKILL_DIR/scripts/get_areas.sh"
 ```
 
 ## Navigation
 
 ```bash
-scripts/show.sh today
-scripts/show.sh inbox
-scripts/show.sh tomorrow
-scripts/show.sh upcoming
-scripts/show.sh anytime
-scripts/show.sh someday
-scripts/show.sh logbook
-scripts/show.sh deadlines
-scripts/show.sh repeating
-scripts/show.sh all-projects
-scripts/show.sh logged-projects
+bash "$THINGS_SKILL_DIR/scripts/show.sh" today
+bash "$THINGS_SKILL_DIR/scripts/show.sh" inbox
+bash "$THINGS_SKILL_DIR/scripts/show.sh" tomorrow
+bash "$THINGS_SKILL_DIR/scripts/show.sh" upcoming
+bash "$THINGS_SKILL_DIR/scripts/show.sh" anytime
+bash "$THINGS_SKILL_DIR/scripts/show.sh" someday
+bash "$THINGS_SKILL_DIR/scripts/show.sh" logbook
+bash "$THINGS_SKILL_DIR/scripts/show.sh" deadlines
+bash "$THINGS_SKILL_DIR/scripts/show.sh" repeating
+bash "$THINGS_SKILL_DIR/scripts/show.sh" all-projects
+bash "$THINGS_SKILL_DIR/scripts/show.sh" logged-projects
 ```
 
 ## Limitations

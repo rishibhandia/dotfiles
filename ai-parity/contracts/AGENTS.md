@@ -22,12 +22,17 @@ commands.
 - Never hardcode credentials. Use environment variables or the repository's
   established secret manager.
 
+## Coding style
+
+- Prefer small, cohesive files (200–400 lines typical, 800 max) and shallow nesting; language-specific patterns live in on-demand skills.
+
 ## Python
 
 - Use `uv` instead of `pip` for package operations.
 - Prefer existing project environments and lockfiles.
 - For standalone scripts with dependencies, use PEP 723 inline metadata and
   execute with `uv run --script`.
+- For scaffolding new Python projects, use `uvx copier copy gh:fpgmaas/cookiecutter-uv <project>`.
 
 ## Debugging
 
@@ -67,3 +72,8 @@ Before changing code to fix a failure:
   back to Notepad only when Notepad++ is not installed.
 - On macOS/Linux, prefer `$EDITOR`, `open`, or `xdg-open` over a minimal
   built-in viewer.
+
+## Dotfiles
+
+- Dotfiles live in `~/.local/share/chezmoi` (managed via `dots diff|apply|status|update|add|ai`).
+- Parity-shared skills are rendered from `ai-parity/shared/` via `dots ai sync --write` — edit canonical sources there, not deployed copies or rendered `dot_claude`/`dot_agents` targets.

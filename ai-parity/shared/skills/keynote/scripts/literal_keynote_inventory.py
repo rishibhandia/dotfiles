@@ -16,14 +16,29 @@ import argparse
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 from typing import Any, Sequence
+
+
+TRANSIENT_ERRORS = ("-1708", "-600", "-609", "-1712")
 
 
 def run_applescript(
     script: str,
     arguments: Sequence[Any] = (),
+    attempts: int = 3,
 ) -> tuple[bool, str, str]:
+    """Run read-only AppleScript, retrying when Keynote is briefly not answering events."""
+    for attempt in range(attempts):
+        ok, output, error = _run_applescript_once(script, arguments)
+        if ok or not any(code in error for code in TRANSIENT_ERRORS) or attempt == attempts - 1:
+            return ok, output, error
+        time.sleep(2)
+    return ok, output, error
+
+
+def _run_applescript_once(script: str, arguments: Sequence[Any]) -> tuple[bool, str, str]:
     """Run AppleScript from stdin and pass external values through argv."""
     try:
         result = subprocess.run(

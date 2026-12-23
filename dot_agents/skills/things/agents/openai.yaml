@@ -1,0 +1,4 @@
+interface:
+  display_name: "Things 3"
+  short_description: "Manage tasks and projects in Things 3 on macOS"
+  default_prompt: "Use $things to check, search, or add tasks and projects in Things 3."

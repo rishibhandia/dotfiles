@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Review"
+  short_description: "Review papers, grants, and beamtime requests"
+  default_prompt: "Use $academic-review to review this scientific paper, proposal, or abstract from a reviewer's perspective."

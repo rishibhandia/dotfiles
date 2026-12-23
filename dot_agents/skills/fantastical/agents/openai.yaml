@@ -1,0 +1,4 @@
+interface:
+  display_name: "Fantastical"
+  short_description: "Create events and todos in Fantastical on macOS"
+  default_prompt: "Use $fantastical to add calendar events, create todos, or jump to a date in Fantastical."

@@ -1,13 +1,195 @@
 {
   "format": "ai-parity-generated-state",
-  "generation_id": "9d97f621eb30963e7213c5c54b6739f2dcf8ecce6a5d4e18b3991aa620234b86",
+  "generation_id": "b888e309c7ef1e055ab7b8cb6a9d3a2e9ed385416edba7af3e3e656d3dcf6aa4",
   "generator_inputs": {
     "engine_sha256": "ebebaf96041867bc701fa7491c93cf5ecaf7b54b1723272027e729e695678074",
-    "manifest_sha256": "f0b8506b434371dcc28c00439d3b9013a762b0f548618c611be811e4af0594d5",
+    "manifest_sha256": "19137a01109b1f3df8d0c29fb313186562fcc136c96eca873080277f1965487f",
     "schemas_sha256": "33b5c6cc4c6a44a35ddf1ee205308857c2b651920ae21d7e93184ae9d22ed728"
   },
   "generator_version": 3,
   "outputs": {
+    "dot_agents/skills/academic-review/SKILL.md": {
+      "artifact": "academic-review",
+      "canonical": "ai-parity/shared/skills/academic-review",
+      "canonical_digest": "7c86d7dab34afa2296ef2049c1fedc17015bda61de3b6ae250b4cf88f4e8af3b",
+      "deployed_mode": 420,
+      "sha256": "7cc358d66edc54d2203d5b7e87d640ec0be2b225e0e68dc117edafa9a5b459e0",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/academic-review/SKILL.md",
+      "source_digest": "64bb4321d895435d8c1654e796de70919a2d29bf1da0e6aa0538a7f936163a17",
+      "source_mode": 420
+    },
+    "dot_agents/skills/academic-review/agents/openai.yaml": {
+      "artifact": "academic-review-codex-interface",
+      "deployed_mode": 420,
+      "sha256": "3f813514edf1a7a1b6d1f948230b81b0e1f99867099f9d4a375c181dd4ef67b9",
+      "source": "ai-parity/adapters/skills/academic-review/agents/openai.yaml",
+      "source_digest": "69aaaf67334cb811285307396bf5a5cd56750f918401cc9b60ec57dcf6e1b4d5",
+      "source_mode": 420
+    },
+    "dot_agents/skills/academic-review/references/grant-checklist.md": {
+      "artifact": "academic-review",
+      "canonical": "ai-parity/shared/skills/academic-review",
+      "canonical_digest": "7c86d7dab34afa2296ef2049c1fedc17015bda61de3b6ae250b4cf88f4e8af3b",
+      "deployed_mode": 420,
+      "sha256": "51dc135bf716a81aff8e1b35e921cc23eb5fd6aeeaf5f080ec1abf7f3097f36e",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/academic-review/references/grant-checklist.md",
+      "source_digest": "ec033cc15159842bb156cd87f6c8dacd7d306f3c433192d9f5e76a79d089083a",
+      "source_mode": 420
+    },
+    "dot_agents/skills/academic-review/references/paper-checklist.md": {
+      "artifact": "academic-review",
+      "canonical": "ai-parity/shared/skills/academic-review",
+      "canonical_digest": "7c86d7dab34afa2296ef2049c1fedc17015bda61de3b6ae250b4cf88f4e8af3b",
+      "deployed_mode": 420,
+      "sha256": "bb94537002aa967891f01e641fa7596cba76c969fa8e6689609bb661b66925d3",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/academic-review/references/paper-checklist.md",
+      "source_digest": "8697136d486c2bf29a017497e3fdcfc1eef01602269fb4bd1c0226ce66b43f45",
+      "source_mode": 420
+    },
+    "dot_agents/skills/academic-review/references/red-flags.md": {
+      "artifact": "academic-review",
+      "canonical": "ai-parity/shared/skills/academic-review",
+      "canonical_digest": "7c86d7dab34afa2296ef2049c1fedc17015bda61de3b6ae250b4cf88f4e8af3b",
+      "deployed_mode": 420,
+      "sha256": "89cffeb88cfe3e856510fe18c218996a7b86e7dceebb8a7129d0173fe2ed3683",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/academic-review/references/red-flags.md",
+      "source_digest": "fad2e8a189f4736ef4bed8d9e8e2afa2e4f0b82caadb969d2493cb6b070572ea",
+      "source_mode": 420
+    },
+    "dot_agents/skills/academic-review/references/style-grammar.md": {
+      "artifact": "academic-review",
+      "canonical": "ai-parity/shared/skills/academic-review",
+      "canonical_digest": "7c86d7dab34afa2296ef2049c1fedc17015bda61de3b6ae250b4cf88f4e8af3b",
+      "deployed_mode": 420,
+      "sha256": "335f0de67184cd58575d9b7489d6d785293e1a1e23505215a0629de1afb793e1",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/academic-review/references/style-grammar.md",
+      "source_digest": "5a6c036a1c54cd338eb31d0c5b29e77e94738ced11ac76fbaccd05f5a8258343",
+      "source_mode": 420
+    },
+    "dot_agents/skills/claude-history/SKILL.md": {
+      "artifact": "claude-history-codex-skill",
+      "deployed_mode": 420,
+      "sha256": "b60acf776e54a05d48cfe7bb90ef9555a7486f5326b41ae57069fd79f9289181",
+      "source": "ai-parity/adapters/skills/claude-history",
+      "source_digest": "f6b28e40c07620fa06dd9d28a3b82fb89dcc61ab6c6d27415ad35989692c813c",
+      "source_mode": 420
+    },
+    "dot_agents/skills/claude-history/agents/openai.yaml": {
+      "artifact": "claude-history-codex-skill",
+      "deployed_mode": 420,
+      "sha256": "2af996f224913a01153b2ca00a810679fc06e6586d1a15e870a4339ed10a9348",
+      "source": "ai-parity/adapters/skills/claude-history",
+      "source_digest": "f6b28e40c07620fa06dd9d28a3b82fb89dcc61ab6c6d27415ad35989692c813c",
+      "source_mode": 420
+    },
+    "dot_agents/skills/claude-history/scripts/claude_archive.py": {
+      "artifact": "claude-history-codex-skill",
+      "deployed_mode": 420,
+      "sha256": "739481a9052cedece7e5fef63d0aa3dd8bb79c6fda38acd2c9f710fe5f879dea",
+      "source": "ai-parity/adapters/skills/claude-history",
+      "source_digest": "f6b28e40c07620fa06dd9d28a3b82fb89dcc61ab6c6d27415ad35989692c813c",
+      "source_mode": 420
+    },
+    "dot_agents/skills/doc-coauthoring/SKILL.md": {
+      "artifact": "doc-coauthoring",
+      "canonical": "ai-parity/shared/skills/doc-coauthoring",
+      "canonical_digest": "ffb0bb61bfb616320a0c85d546b2ca93c88438ff6078a4534ad483ff6a32406e",
+      "deployed_mode": 420,
+      "sha256": "45971d4a3383dd519cef3a265eff119f0467db08819be72d7ae27a891f5632fb",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/doc-coauthoring/SKILL.md",
+      "source_digest": "f7c8df8427d392915f4550c213c89c4725d765153d97b41074e11cd943d81e56",
+      "source_mode": 420
+    },
+    "dot_agents/skills/doc-coauthoring/agents/openai.yaml": {
+      "artifact": "doc-coauthoring-codex-interface",
+      "deployed_mode": 420,
+      "sha256": "8068dbdaeb3ef0b1201d92cd726ca1d94848f8615610167c246469376d724265",
+      "source": "ai-parity/adapters/skills/doc-coauthoring/agents/openai.yaml",
+      "source_digest": "6428bfc5265cc7859a6b220f0195d43eff79850e9beaddc5062e62ce62db61a6",
+      "source_mode": 420
+    },
+    "dot_agents/skills/docx/SKILL.md": {
+      "artifact": "docx-codex-skill",
+      "deployed_mode": 420,
+      "sha256": "161007635b605baa30dbc3a3f852794c63401b03dc53f503b597a39f84346b03",
+      "source": "ai-parity/adapters/skills/docx",
+      "source_digest": "4581aab0dd502ee2c86d7bbac944bc696742b8c1d694f3a0ebae14571f62ead7",
+      "source_mode": 420
+    },
+    "dot_agents/skills/docx/agents/openai.yaml": {
+      "artifact": "docx-codex-skill",
+      "deployed_mode": 420,
+      "sha256": "fb4efe7dafe8fd7cc347981e365d1622ec5d8f650d3ec90eca78558621150dce",
+      "source": "ai-parity/adapters/skills/docx",
+      "source_digest": "4581aab0dd502ee2c86d7bbac944bc696742b8c1d694f3a0ebae14571f62ead7",
+      "source_mode": 420
+    },
+    "dot_agents/skills/docx/scripts/docx_tool.py": {
+      "artifact": "docx-codex-skill",
+      "deployed_mode": 420,
+      "sha256": "3e04c343408a1083522422d8b5787b25184fb8a8dad49cef6b33c49a701b6d36",
+      "source": "ai-parity/adapters/skills/docx",
+      "source_digest": "4581aab0dd502ee2c86d7bbac944bc696742b8c1d694f3a0ebae14571f62ead7",
+      "source_mode": 420
+    },
+    "dot_agents/skills/fantastical/SKILL.md": {
+      "artifact": "fantastical",
+      "canonical": "ai-parity/shared/skills/fantastical",
+      "canonical_digest": "12d2b52ce564f96d672656f732e24858a75c949225ee979210d84be58a5587c6",
+      "deployed_mode": 420,
+      "sha256": "515cc167c3f2a514ff767e23e5de0ea7cb4db808255ea41168da4ad4e323d7e2",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/fantastical/SKILL.md",
+      "source_digest": "a4a7e00795a4f672c709249f26a084749d6c23a5af06cdc421b30c25187ffe43",
+      "source_mode": 420
+    },
+    "dot_agents/skills/fantastical/agents/openai.yaml": {
+      "artifact": "fantastical-codex-interface",
+      "deployed_mode": 420,
+      "sha256": "298c0d3b0e5d3c650d9bde0616f201d0a82d011974bf1de4f9c5602e8bac529f",
+      "source": "ai-parity/adapters/skills/fantastical/agents/openai.yaml",
+      "source_digest": "929c56bb305660acfde1f4eb55dc8f723342e4d0eb44280ef79840f123dbc6cb",
+      "source_mode": 420
+    },
+    "dot_agents/skills/fantastical/scripts/add_event.sh": {
+      "artifact": "fantastical",
+      "canonical": "ai-parity/shared/skills/fantastical",
+      "canonical_digest": "12d2b52ce564f96d672656f732e24858a75c949225ee979210d84be58a5587c6",
+      "deployed_mode": 420,
+      "sha256": "a79eca1ddf727b288a6200e76fb0b09128f240df4d1e302d0d0421b8cfe48906",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/fantastical/scripts/add_event.sh",
+      "source_digest": "81060e1f9a68d8bde91f94f8e9f5ebe8fcacdd2da85d826e8fb81778f6713ab6",
+      "source_mode": 420
+    },
+    "dot_agents/skills/fantastical/scripts/add_todo.sh": {
+      "artifact": "fantastical",
+      "canonical": "ai-parity/shared/skills/fantastical",
+      "canonical_digest": "12d2b52ce564f96d672656f732e24858a75c949225ee979210d84be58a5587c6",
+      "deployed_mode": 420,
+      "sha256": "4782eb7113bb3f956686c7cdeea52637f149b0531926d3a2a5d43d0a56f08858",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/fantastical/scripts/add_todo.sh",
+      "source_digest": "4fed24d3f96166fd419cc0800bcbe508276107b31be6bee6a494ccc2686bc44c",
+      "source_mode": 420
+    },
+    "dot_agents/skills/fantastical/scripts/show_date.sh": {
+      "artifact": "fantastical",
+      "canonical": "ai-parity/shared/skills/fantastical",
+      "canonical_digest": "12d2b52ce564f96d672656f732e24858a75c949225ee979210d84be58a5587c6",
+      "deployed_mode": 420,
+      "sha256": "49caf1f627dede8dfcf7c2fb71afec4c92f10ce208e84ef51d1303a033188001",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/fantastical/scripts/show_date.sh",
+      "source_digest": "263940a19a8d8a35df7e44181f7a7eaa839e95982f951de32d9576d33b7953c5",
+      "source_mode": 420
+    },
     "dot_agents/skills/gemini-billing-blocks/SKILL.md": {
       "artifact": "gemini-billing-blocks-skill",
       "deployed_mode": 420,
@@ -38,7 +220,7 @@
     "dot_agents/skills/keynote/SKILL.md": {
       "artifact": "keynote",
       "canonical": "ai-parity/shared/skills/keynote",
-      "canonical_digest": "c189bf471163a00b0ba5471be9182bda398c0cb3451316b8f07999a22a7406cd",
+      "canonical_digest": "63c4b1afc985aa270e7d231702feca8d7d77c8fa6cc5ec88db0e52745da7e48c",
       "deployed_mode": 420,
       "sha256": "5db562d2d923ce5139117d88132fdbe80e5eee4f350cebae796c0f73a7c7136c",
       "side": "codex",
@@ -57,7 +239,7 @@
     "dot_agents/skills/keynote/references/applescript-pitfalls.md": {
       "artifact": "keynote",
       "canonical": "ai-parity/shared/skills/keynote",
-      "canonical_digest": "c189bf471163a00b0ba5471be9182bda398c0cb3451316b8f07999a22a7406cd",
+      "canonical_digest": "63c4b1afc985aa270e7d231702feca8d7d77c8fa6cc5ec88db0e52745da7e48c",
       "deployed_mode": 420,
       "sha256": "3fda6dfec5830a3a58156abe419c562abf48a05d6b776314af972327a5bb7932",
       "side": "codex",
@@ -68,7 +250,7 @@
     "dot_agents/skills/keynote/references/design-workflow.md": {
       "artifact": "keynote",
       "canonical": "ai-parity/shared/skills/keynote",
-      "canonical_digest": "c189bf471163a00b0ba5471be9182bda398c0cb3451316b8f07999a22a7406cd",
+      "canonical_digest": "63c4b1afc985aa270e7d231702feca8d7d77c8fa6cc5ec88db0e52745da7e48c",
       "deployed_mode": 420,
       "sha256": "0f689f8758cbe4d4493fa93c54da801dd85098168c8245986f4bc014721829dc",
       "side": "codex",
@@ -79,18 +261,18 @@
     "dot_agents/skills/keynote/scripts/keynote_preview.sh": {
       "artifact": "keynote",
       "canonical": "ai-parity/shared/skills/keynote",
-      "canonical_digest": "c189bf471163a00b0ba5471be9182bda398c0cb3451316b8f07999a22a7406cd",
+      "canonical_digest": "63c4b1afc985aa270e7d231702feca8d7d77c8fa6cc5ec88db0e52745da7e48c",
       "deployed_mode": 420,
-      "sha256": "b343fd9c1a0152df5791b769ef4e72d38be8ebb20118b3f59efabb3e1d761f85",
+      "sha256": "c94dcded51a85732e64efe8c8416c0359dc0c79c0b5f19e5874d567d8c98d7a4",
       "side": "codex",
       "source": "ai-parity/shared/skills/keynote/scripts/keynote_preview.sh",
-      "source_digest": "de50e4aaee7e89da2e2f8ce3c6f93e076b7361dcb8ba6335638129ac2194b0c3",
+      "source_digest": "4b34bea72b27cdd0b572ddb0fb53d8c0bc620286a196819f2ebd7239fd5b6626",
       "source_mode": 420
     },
     "dot_agents/skills/keynote/scripts/literal_keynote_audit.py": {
       "artifact": "keynote",
       "canonical": "ai-parity/shared/skills/keynote",
-      "canonical_digest": "c189bf471163a00b0ba5471be9182bda398c0cb3451316b8f07999a22a7406cd",
+      "canonical_digest": "63c4b1afc985aa270e7d231702feca8d7d77c8fa6cc5ec88db0e52745da7e48c",
       "deployed_mode": 420,
       "sha256": "a47c5c1cf1612347f119b1de54d4d441f3d49ba7d824490607946e8b16d1fedf",
       "side": "codex",
@@ -101,29 +283,29 @@
     "dot_agents/skills/keynote/scripts/literal_keynote_bridge.py": {
       "artifact": "keynote",
       "canonical": "ai-parity/shared/skills/keynote",
-      "canonical_digest": "c189bf471163a00b0ba5471be9182bda398c0cb3451316b8f07999a22a7406cd",
+      "canonical_digest": "63c4b1afc985aa270e7d231702feca8d7d77c8fa6cc5ec88db0e52745da7e48c",
       "deployed_mode": 420,
-      "sha256": "36a802b9e6f1fd77b9c172599a6c94eba5b42412a66c358134a93fe2a09c9691",
+      "sha256": "c4d66ac4b24486814a63492a9f314db20943723d6c248ddb2a6c801c02444458",
       "side": "codex",
       "source": "ai-parity/shared/skills/keynote/scripts/literal_keynote_bridge.py",
-      "source_digest": "2319fe3886b9f1cef4e20b72ab36c39aae8700da87f8a46987f5e3f7b422f974",
+      "source_digest": "c06df8aa3cde574bb0d6334ec1e9cce6c0fcdf203166cd26ebc00f9537856640",
       "source_mode": 420
     },
     "dot_agents/skills/keynote/scripts/literal_keynote_inventory.py": {
       "artifact": "keynote",
       "canonical": "ai-parity/shared/skills/keynote",
-      "canonical_digest": "c189bf471163a00b0ba5471be9182bda398c0cb3451316b8f07999a22a7406cd",
+      "canonical_digest": "63c4b1afc985aa270e7d231702feca8d7d77c8fa6cc5ec88db0e52745da7e48c",
       "deployed_mode": 420,
-      "sha256": "d84838a240c80f9d0bcd57c0c5ec897513b8d40f5880cb58f387c12452195336",
+      "sha256": "16c1612a8afde37c8934ff6e3ff51c4ec3ca8775b8b305323f30ea781398ee62",
       "side": "codex",
       "source": "ai-parity/shared/skills/keynote/scripts/literal_keynote_inventory.py",
-      "source_digest": "76107d698ee3826c0e97c90eb236777855524d76ff69fd4ccece2c08eb50b742",
+      "source_digest": "855685be068c583afb924a72f6ff1aa2d0be59c46a9814acbd540c50496c3ff1",
       "source_mode": 420
     },
     "dot_agents/skills/keynote/scripts/literal_keynote_layout.py": {
       "artifact": "keynote",
       "canonical": "ai-parity/shared/skills/keynote",
-      "canonical_digest": "c189bf471163a00b0ba5471be9182bda398c0cb3451316b8f07999a22a7406cd",
+      "canonical_digest": "63c4b1afc985aa270e7d231702feca8d7d77c8fa6cc5ec88db0e52745da7e48c",
       "deployed_mode": 420,
       "sha256": "c3f7e55f643d8142e975bb7a981b215b439162c710f89ffa082f321b5fa06d72",
       "side": "codex",
@@ -388,6 +570,66 @@
       "source_digest": "c413699126b810a085c32b8a42b81ad9dfb1eefe14bb2d47929a0208b1e8a3bc",
       "source_mode": 420
     },
+    "dot_agents/skills/numbers/SKILL.md": {
+      "artifact": "numbers",
+      "canonical": "ai-parity/shared/skills/numbers",
+      "canonical_digest": "964d65cd31afecfd832e824e57519ecc2f2566573527363af00031541f04f7b3",
+      "deployed_mode": 420,
+      "sha256": "faf0966cb8c17a19929c8ead5d3c3fcee97ac3ff416fc61c2f99e45095b07c71",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/numbers/SKILL.md",
+      "source_digest": "040e657b4d38e90e9dc6afd0fc1fb708b0f6d40eec5dabd89d6591b4db044d6f",
+      "source_mode": 420
+    },
+    "dot_agents/skills/numbers/agents/openai.yaml": {
+      "artifact": "numbers-codex-interface",
+      "deployed_mode": 420,
+      "sha256": "4408f56c8f1a22cd93a87d7f7bf54d9a51fa053554b42149cf804a6edcc72a77",
+      "source": "ai-parity/adapters/skills/numbers/agents/openai.yaml",
+      "source_digest": "8f3a9689e228dd41232cd8480e7dbd884326b677bea02f933c7ed103aaa616e2",
+      "source_mode": 420
+    },
+    "dot_agents/skills/numbers/scripts/numbers_bridge.py": {
+      "artifact": "numbers",
+      "canonical": "ai-parity/shared/skills/numbers",
+      "canonical_digest": "964d65cd31afecfd832e824e57519ecc2f2566573527363af00031541f04f7b3",
+      "deployed_mode": 420,
+      "sha256": "5919d41c0cb462a5cee48c93fe59c058a81ba15a27bcb25fd626d28902e7356e",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/numbers/scripts/numbers_bridge.py",
+      "source_digest": "c061305b81afb9d2dce8976243b65f7c2dcec7dcdac6f8dfae3d546d4c9223f2",
+      "source_mode": 420
+    },
+    "dot_agents/skills/pages/SKILL.md": {
+      "artifact": "pages",
+      "canonical": "ai-parity/shared/skills/pages",
+      "canonical_digest": "9937b936a59f8a5d86b8314ab669c2bbe6292266caa17cfec0af1ef84aacd489",
+      "deployed_mode": 420,
+      "sha256": "5de9ea73c6949ecfa56d9200abca844d670ae054ebe63c6550a66f19930c26a3",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/pages/SKILL.md",
+      "source_digest": "7db720080e831738bc4511e531f2d9679854eec8438b48aa29b0266552556416",
+      "source_mode": 420
+    },
+    "dot_agents/skills/pages/agents/openai.yaml": {
+      "artifact": "pages-codex-interface",
+      "deployed_mode": 420,
+      "sha256": "f74d8095ae7c9936ba9dc6ee17a3c99f0b1693688facee4a421774c334c7a6f6",
+      "source": "ai-parity/adapters/skills/pages/agents/openai.yaml",
+      "source_digest": "4f157118226ab770c0a25e5074bf222e957b39107afbbd733dbd64d24a23d9ee",
+      "source_mode": 420
+    },
+    "dot_agents/skills/pages/scripts/pages_bridge.py": {
+      "artifact": "pages",
+      "canonical": "ai-parity/shared/skills/pages",
+      "canonical_digest": "9937b936a59f8a5d86b8314ab669c2bbe6292266caa17cfec0af1ef84aacd489",
+      "deployed_mode": 420,
+      "sha256": "70f15ab785261295a375b273f603b887dea17b7b6dbc43aaab5845028c4cee78",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/pages/scripts/pages_bridge.py",
+      "source_digest": "e3ca0a11911aa3b47028e6be208d12daaf927d6e3f96fafa483804593de84c87",
+      "source_mode": 420
+    },
     "dot_agents/skills/pdf-chunk/SKILL.md": {
       "artifact": "pdf-chunk",
       "canonical": "ai-parity/shared/skills/pdf-chunk",
@@ -462,6 +704,30 @@
       "sha256": "005a8b249712880bfc8ae01f85778f416462550b1dd49f71479e1fe2da9a676f",
       "source": "ai-parity/adapters/skills/pdf",
       "source_digest": "5ffd0842111cb05dc27c5c0d71ba3ca427297fe546709af4b7042475b9328671",
+      "source_mode": 420
+    },
+    "dot_agents/skills/pptx/SKILL.md": {
+      "artifact": "pptx-codex-skill",
+      "deployed_mode": 420,
+      "sha256": "7b6d6e8bf0d86ff57becc221a2b650f012645657de17850a0368cc9431864ec8",
+      "source": "ai-parity/adapters/skills/pptx",
+      "source_digest": "5893cc102b1967ed9ad0ee9ebfda7c9bd360acf0c6788e81baa387c59cc451ab",
+      "source_mode": 420
+    },
+    "dot_agents/skills/pptx/agents/openai.yaml": {
+      "artifact": "pptx-codex-skill",
+      "deployed_mode": 420,
+      "sha256": "8e0af80b534f8417d9701a676d9e2390225e02d9cca206195a291f5fef629b37",
+      "source": "ai-parity/adapters/skills/pptx",
+      "source_digest": "5893cc102b1967ed9ad0ee9ebfda7c9bd360acf0c6788e81baa387c59cc451ab",
+      "source_mode": 420
+    },
+    "dot_agents/skills/pptx/scripts/pptx_tool.py": {
+      "artifact": "pptx-codex-skill",
+      "deployed_mode": 420,
+      "sha256": "60b9a04d8f24ccb86d725f98b03237b2679ee53c5aba6f8604b9598a4ef8c619",
+      "source": "ai-parity/adapters/skills/pptx",
+      "source_digest": "5893cc102b1967ed9ad0ee9ebfda7c9bd360acf0c6788e81baa387c59cc451ab",
       "source_mode": 420
     },
     "dot_agents/skills/rex-servers/SKILL.md": {
@@ -543,12 +809,181 @@
       "source_digest": "1ec98f9ac06f31cbeac208fa7e9dfa1956a44edbf131e6e3d514e1bb2b391756",
       "source_mode": 420
     },
+    "dot_agents/skills/things/SKILL.md": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "c7123c8a2c6da4fe1e6c9fe226eadac36d9e60272ea05e087d2194aa49f0a57a",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/things/SKILL.md",
+      "source_digest": "44bf0c36cba3ea10afa7b37b27a8d220f630c6179334239dcceb265af52f2203",
+      "source_mode": 420
+    },
+    "dot_agents/skills/things/agents/openai.yaml": {
+      "artifact": "things-codex-interface",
+      "deployed_mode": 420,
+      "sha256": "b7398cad9bd74d32ed4032930377718e723d857d13c1d3f0fa2decb77c04e483",
+      "source": "ai-parity/adapters/skills/things/agents/openai.yaml",
+      "source_digest": "77a769eeccaabac8a0175e54260956209bd461393f9c3aa64d051fa8037a523b",
+      "source_mode": 420
+    },
+    "dot_agents/skills/things/scripts/add_project.sh": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "dce170ce0b999f38100005967308a8f549dd859774b6f27ccbdb7bc25be4e3c7",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/things/scripts/add_project.sh",
+      "source_digest": "7391392115f1f231a80321ceff207e5170a7f4442259e0839ce14f800d0b54a8",
+      "source_mode": 420
+    },
+    "dot_agents/skills/things/scripts/add_todo.sh": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "42cbd57ae4a0e5664fd2339675d1094919f471694166f76b39223acb1de152f1",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/things/scripts/add_todo.sh",
+      "source_digest": "1e3175d15235ce8ddcfb171e584a58c7176731a8141ba5784a9102011f3b9a66",
+      "source_mode": 420
+    },
+    "dot_agents/skills/things/scripts/get_areas.sh": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "53853420ce62c94bc63d8db879375dd602c1be459a8afd21b18c23d7652db45e",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/things/scripts/get_areas.sh",
+      "source_digest": "eed505670b3de0724ce79108651816e91394ebc645c30044e19d76a40501d57c",
+      "source_mode": 420
+    },
+    "dot_agents/skills/things/scripts/get_inbox.sh": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "e4d9c46b33d59dd7b451617b22456a89a34348315a455d10864787c6aff3f90e",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/things/scripts/get_inbox.sh",
+      "source_digest": "c7cdb0d0bb45ad97bf9eec61933486638858cb8067bf65ca36c369900800e247",
+      "source_mode": 420
+    },
+    "dot_agents/skills/things/scripts/get_projects.sh": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "0914f4bd413eeb41b7992c8103f437fe45073c82fb54e4f1d2bdc212834211e9",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/things/scripts/get_projects.sh",
+      "source_digest": "1937e609d7af700fa9e05c5b13ac12b1361c4538e2a4fe873fb5a3e317c08dbc",
+      "source_mode": 420
+    },
+    "dot_agents/skills/things/scripts/get_today.sh": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "f9f86b47b6b83869d8bb895eb4b2830dd1a37036356025761b2d06c2b2cb0a5c",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/things/scripts/get_today.sh",
+      "source_digest": "62175c45110ff35be5d8bc638b1008e24b24fdc5096ab2b29a3027af31458146",
+      "source_mode": 420
+    },
+    "dot_agents/skills/things/scripts/search.sh": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "24b3f27f7566b500ea85ed21c16ce8573e4834181b77e904cb7a4911d5eba5c9",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/things/scripts/search.sh",
+      "source_digest": "557a304337d19cfe8816e9e02c411a029c445ae2d487de2723d2924df18eaee0",
+      "source_mode": 420
+    },
+    "dot_agents/skills/things/scripts/show.sh": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "f7536c6835fa22006843c4381176b629ade767cbd37ed88fc11d43c24bba9781",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/things/scripts/show.sh",
+      "source_digest": "6799c9159a5fdcb37aca08b10f3e099bd3e4493f506e509ffc2c2e01946142ce",
+      "source_mode": 420
+    },
+    "dot_agents/skills/typescript/SKILL.md": {
+      "artifact": "typescript",
+      "canonical": "ai-parity/shared/skills/typescript",
+      "canonical_digest": "11f28cabb65114e0506a22e0970f4c550c97a91dd4af5755d4380643c580e7ab",
+      "deployed_mode": 420,
+      "sha256": "0e21802f2fabecbac328175952a8d0b2702e0254ecb1749753c5723d4b2964af",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/typescript/SKILL.md",
+      "source_digest": "be9dd27e2f579f7f42d02c3ff600e0d580b4206097747c56dc3c04fd3ebcb954",
+      "source_mode": 420
+    },
+    "dot_agents/skills/typescript/agents/openai.yaml": {
+      "artifact": "typescript-codex-interface",
+      "deployed_mode": 420,
+      "sha256": "30d9cb54902b5f493331bd5fac2bb06a8233fda499223b89f7eae187fd6a2c2c",
+      "source": "ai-parity/adapters/skills/typescript/agents/openai.yaml",
+      "source_digest": "f083094644a7dc4eca38a5c1bf8574ef82f9e7595e7c6dbb8b25021e3222ff0f",
+      "source_mode": 420
+    },
+    "dot_agents/skills/uv-launchd-jobs/SKILL.md": {
+      "artifact": "uv-launchd-jobs",
+      "canonical": "ai-parity/shared/skills/uv-launchd-jobs",
+      "canonical_digest": "d3f336b052f2c227c08f60b1ee7005e3711814f0143d07c3eab50441c34b6ff9",
+      "deployed_mode": 420,
+      "sha256": "d47fd8146b107ac11f5ec3fb3ac4b1c7d120a2f7fa5c13f7ae28144790580d41",
+      "side": "codex",
+      "source": "ai-parity/shared/skills/uv-launchd-jobs/SKILL.md",
+      "source_digest": "e1831b444b8ddfe11e27ba843dc43bf453294a3673dbf54b5ece8d9aaf5f87f8",
+      "source_mode": 420
+    },
+    "dot_agents/skills/uv-launchd-jobs/agents/openai.yaml": {
+      "artifact": "uv-launchd-jobs-codex-interface",
+      "deployed_mode": 420,
+      "sha256": "f418229f321d3098856a93f3f16a1dae771e2ba2604b75db6f2cc4d7cb73b9b5",
+      "source": "ai-parity/adapters/skills/uv-launchd-jobs/agents/openai.yaml",
+      "source_digest": "b5f849e194e68df0fced53ae834100c5be19c47c2a6c86ea6311f0735f9a6aee",
+      "source_mode": 420
+    },
     "dot_agents/skills/verify/SKILL.md": {
       "artifact": "verify-skill-adapter",
       "deployed_mode": 420,
       "sha256": "84fc15b4a6e535a5814421cd07c16e8e29d6e67cc3c9d24e0e0a5b5be70c5be2",
       "source": "ai-parity/adapters/skills/verify",
       "source_digest": "eaa7df8d88fb99da6cd9dd35da2aa29111dc5a2e141c5a0e6e714cf00f713b43",
+      "source_mode": 420
+    },
+    "dot_agents/skills/xlsx/SKILL.md": {
+      "artifact": "xlsx-codex-skill",
+      "deployed_mode": 420,
+      "sha256": "cc10093a177a67f657d6468eba78de452ef477048ee73ccc7296edeb47b9894e",
+      "source": "ai-parity/adapters/skills/xlsx",
+      "source_digest": "2d3aaa3614ef278f653a828e0a3e551dbbfc9a5291c82bdb91de3ae92658711f",
+      "source_mode": 420
+    },
+    "dot_agents/skills/xlsx/agents/openai.yaml": {
+      "artifact": "xlsx-codex-skill",
+      "deployed_mode": 420,
+      "sha256": "11f186815c89647899dd11eb03cf73c061f8210e3f78669522def7f3c3f158a0",
+      "source": "ai-parity/adapters/skills/xlsx",
+      "source_digest": "2d3aaa3614ef278f653a828e0a3e551dbbfc9a5291c82bdb91de3ae92658711f",
+      "source_mode": 420
+    },
+    "dot_agents/skills/xlsx/scripts/xlsx_tool.py": {
+      "artifact": "xlsx-codex-skill",
+      "deployed_mode": 420,
+      "sha256": "5fde7d5c2deca56026831fd15a82c1a29b8299e79e82a92ee4b5aca8696684cc",
+      "source": "ai-parity/adapters/skills/xlsx",
+      "source_digest": "2d3aaa3614ef278f653a828e0a3e551dbbfc9a5291c82bdb91de3ae92658711f",
       "source_mode": 420
     },
     "dot_agents/skills/zotero/SKILL.md": {
@@ -581,6 +1016,116 @@
       "source_digest": "883927cbd9ca15161977ac470192e44fec3e73dae99886512fe30282ca32525d",
       "source_mode": 420
     },
+    "dot_claude/skills/academic-review/SKILL.md": {
+      "artifact": "academic-review",
+      "canonical": "ai-parity/shared/skills/academic-review",
+      "canonical_digest": "7c86d7dab34afa2296ef2049c1fedc17015bda61de3b6ae250b4cf88f4e8af3b",
+      "deployed_mode": 420,
+      "sha256": "7cc358d66edc54d2203d5b7e87d640ec0be2b225e0e68dc117edafa9a5b459e0",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/academic-review/SKILL.md",
+      "source_digest": "64bb4321d895435d8c1654e796de70919a2d29bf1da0e6aa0538a7f936163a17",
+      "source_mode": 420
+    },
+    "dot_claude/skills/academic-review/references/grant-checklist.md": {
+      "artifact": "academic-review",
+      "canonical": "ai-parity/shared/skills/academic-review",
+      "canonical_digest": "7c86d7dab34afa2296ef2049c1fedc17015bda61de3b6ae250b4cf88f4e8af3b",
+      "deployed_mode": 420,
+      "sha256": "51dc135bf716a81aff8e1b35e921cc23eb5fd6aeeaf5f080ec1abf7f3097f36e",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/academic-review/references/grant-checklist.md",
+      "source_digest": "ec033cc15159842bb156cd87f6c8dacd7d306f3c433192d9f5e76a79d089083a",
+      "source_mode": 420
+    },
+    "dot_claude/skills/academic-review/references/paper-checklist.md": {
+      "artifact": "academic-review",
+      "canonical": "ai-parity/shared/skills/academic-review",
+      "canonical_digest": "7c86d7dab34afa2296ef2049c1fedc17015bda61de3b6ae250b4cf88f4e8af3b",
+      "deployed_mode": 420,
+      "sha256": "bb94537002aa967891f01e641fa7596cba76c969fa8e6689609bb661b66925d3",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/academic-review/references/paper-checklist.md",
+      "source_digest": "8697136d486c2bf29a017497e3fdcfc1eef01602269fb4bd1c0226ce66b43f45",
+      "source_mode": 420
+    },
+    "dot_claude/skills/academic-review/references/red-flags.md": {
+      "artifact": "academic-review",
+      "canonical": "ai-parity/shared/skills/academic-review",
+      "canonical_digest": "7c86d7dab34afa2296ef2049c1fedc17015bda61de3b6ae250b4cf88f4e8af3b",
+      "deployed_mode": 420,
+      "sha256": "89cffeb88cfe3e856510fe18c218996a7b86e7dceebb8a7129d0173fe2ed3683",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/academic-review/references/red-flags.md",
+      "source_digest": "fad2e8a189f4736ef4bed8d9e8e2afa2e4f0b82caadb969d2493cb6b070572ea",
+      "source_mode": 420
+    },
+    "dot_claude/skills/academic-review/references/style-grammar.md": {
+      "artifact": "academic-review",
+      "canonical": "ai-parity/shared/skills/academic-review",
+      "canonical_digest": "7c86d7dab34afa2296ef2049c1fedc17015bda61de3b6ae250b4cf88f4e8af3b",
+      "deployed_mode": 420,
+      "sha256": "335f0de67184cd58575d9b7489d6d785293e1a1e23505215a0629de1afb793e1",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/academic-review/references/style-grammar.md",
+      "source_digest": "5a6c036a1c54cd338eb31d0c5b29e77e94738ced11ac76fbaccd05f5a8258343",
+      "source_mode": 420
+    },
+    "dot_claude/skills/doc-coauthoring/SKILL.md": {
+      "artifact": "doc-coauthoring",
+      "canonical": "ai-parity/shared/skills/doc-coauthoring",
+      "canonical_digest": "ffb0bb61bfb616320a0c85d546b2ca93c88438ff6078a4534ad483ff6a32406e",
+      "deployed_mode": 420,
+      "sha256": "45971d4a3383dd519cef3a265eff119f0467db08819be72d7ae27a891f5632fb",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/doc-coauthoring/SKILL.md",
+      "source_digest": "f7c8df8427d392915f4550c213c89c4725d765153d97b41074e11cd943d81e56",
+      "source_mode": 420
+    },
+    "dot_claude/skills/fantastical/SKILL.md": {
+      "artifact": "fantastical",
+      "canonical": "ai-parity/shared/skills/fantastical",
+      "canonical_digest": "12d2b52ce564f96d672656f732e24858a75c949225ee979210d84be58a5587c6",
+      "deployed_mode": 420,
+      "sha256": "515cc167c3f2a514ff767e23e5de0ea7cb4db808255ea41168da4ad4e323d7e2",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/fantastical/SKILL.md",
+      "source_digest": "a4a7e00795a4f672c709249f26a084749d6c23a5af06cdc421b30c25187ffe43",
+      "source_mode": 420
+    },
+    "dot_claude/skills/fantastical/scripts/add_event.sh": {
+      "artifact": "fantastical",
+      "canonical": "ai-parity/shared/skills/fantastical",
+      "canonical_digest": "12d2b52ce564f96d672656f732e24858a75c949225ee979210d84be58a5587c6",
+      "deployed_mode": 420,
+      "sha256": "a79eca1ddf727b288a6200e76fb0b09128f240df4d1e302d0d0421b8cfe48906",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/fantastical/scripts/add_event.sh",
+      "source_digest": "81060e1f9a68d8bde91f94f8e9f5ebe8fcacdd2da85d826e8fb81778f6713ab6",
+      "source_mode": 420
+    },
+    "dot_claude/skills/fantastical/scripts/add_todo.sh": {
+      "artifact": "fantastical",
+      "canonical": "ai-parity/shared/skills/fantastical",
+      "canonical_digest": "12d2b52ce564f96d672656f732e24858a75c949225ee979210d84be58a5587c6",
+      "deployed_mode": 420,
+      "sha256": "4782eb7113bb3f956686c7cdeea52637f149b0531926d3a2a5d43d0a56f08858",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/fantastical/scripts/add_todo.sh",
+      "source_digest": "4fed24d3f96166fd419cc0800bcbe508276107b31be6bee6a494ccc2686bc44c",
+      "source_mode": 420
+    },
+    "dot_claude/skills/fantastical/scripts/show_date.sh": {
+      "artifact": "fantastical",
+      "canonical": "ai-parity/shared/skills/fantastical",
+      "canonical_digest": "12d2b52ce564f96d672656f732e24858a75c949225ee979210d84be58a5587c6",
+      "deployed_mode": 420,
+      "sha256": "49caf1f627dede8dfcf7c2fb71afec4c92f10ce208e84ef51d1303a033188001",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/fantastical/scripts/show_date.sh",
+      "source_digest": "263940a19a8d8a35df7e44181f7a7eaa839e95982f951de32d9576d33b7953c5",
+      "source_mode": 420
+    },
     "dot_claude/skills/git-commit/SKILL.md": {
       "artifact": "git-commit",
       "canonical": "ai-parity/shared/skills/git-commit",
@@ -595,7 +1140,7 @@
     "dot_claude/skills/keynote/SKILL.md": {
       "artifact": "keynote",
       "canonical": "ai-parity/shared/skills/keynote",
-      "canonical_digest": "c189bf471163a00b0ba5471be9182bda398c0cb3451316b8f07999a22a7406cd",
+      "canonical_digest": "63c4b1afc985aa270e7d231702feca8d7d77c8fa6cc5ec88db0e52745da7e48c",
       "deployed_mode": 420,
       "sha256": "5db562d2d923ce5139117d88132fdbe80e5eee4f350cebae796c0f73a7c7136c",
       "side": "claude",
@@ -606,7 +1151,7 @@
     "dot_claude/skills/keynote/references/applescript-pitfalls.md": {
       "artifact": "keynote",
       "canonical": "ai-parity/shared/skills/keynote",
-      "canonical_digest": "c189bf471163a00b0ba5471be9182bda398c0cb3451316b8f07999a22a7406cd",
+      "canonical_digest": "63c4b1afc985aa270e7d231702feca8d7d77c8fa6cc5ec88db0e52745da7e48c",
       "deployed_mode": 420,
       "sha256": "3fda6dfec5830a3a58156abe419c562abf48a05d6b776314af972327a5bb7932",
       "side": "claude",
@@ -617,7 +1162,7 @@
     "dot_claude/skills/keynote/references/design-workflow.md": {
       "artifact": "keynote",
       "canonical": "ai-parity/shared/skills/keynote",
-      "canonical_digest": "c189bf471163a00b0ba5471be9182bda398c0cb3451316b8f07999a22a7406cd",
+      "canonical_digest": "63c4b1afc985aa270e7d231702feca8d7d77c8fa6cc5ec88db0e52745da7e48c",
       "deployed_mode": 420,
       "sha256": "0f689f8758cbe4d4493fa93c54da801dd85098168c8245986f4bc014721829dc",
       "side": "claude",
@@ -628,18 +1173,18 @@
     "dot_claude/skills/keynote/scripts/keynote_preview.sh": {
       "artifact": "keynote",
       "canonical": "ai-parity/shared/skills/keynote",
-      "canonical_digest": "c189bf471163a00b0ba5471be9182bda398c0cb3451316b8f07999a22a7406cd",
+      "canonical_digest": "63c4b1afc985aa270e7d231702feca8d7d77c8fa6cc5ec88db0e52745da7e48c",
       "deployed_mode": 420,
-      "sha256": "b343fd9c1a0152df5791b769ef4e72d38be8ebb20118b3f59efabb3e1d761f85",
+      "sha256": "c94dcded51a85732e64efe8c8416c0359dc0c79c0b5f19e5874d567d8c98d7a4",
       "side": "claude",
       "source": "ai-parity/shared/skills/keynote/scripts/keynote_preview.sh",
-      "source_digest": "de50e4aaee7e89da2e2f8ce3c6f93e076b7361dcb8ba6335638129ac2194b0c3",
+      "source_digest": "4b34bea72b27cdd0b572ddb0fb53d8c0bc620286a196819f2ebd7239fd5b6626",
       "source_mode": 420
     },
     "dot_claude/skills/keynote/scripts/literal_keynote_audit.py": {
       "artifact": "keynote",
       "canonical": "ai-parity/shared/skills/keynote",
-      "canonical_digest": "c189bf471163a00b0ba5471be9182bda398c0cb3451316b8f07999a22a7406cd",
+      "canonical_digest": "63c4b1afc985aa270e7d231702feca8d7d77c8fa6cc5ec88db0e52745da7e48c",
       "deployed_mode": 420,
       "sha256": "a47c5c1cf1612347f119b1de54d4d441f3d49ba7d824490607946e8b16d1fedf",
       "side": "claude",
@@ -650,29 +1195,29 @@
     "dot_claude/skills/keynote/scripts/literal_keynote_bridge.py": {
       "artifact": "keynote",
       "canonical": "ai-parity/shared/skills/keynote",
-      "canonical_digest": "c189bf471163a00b0ba5471be9182bda398c0cb3451316b8f07999a22a7406cd",
+      "canonical_digest": "63c4b1afc985aa270e7d231702feca8d7d77c8fa6cc5ec88db0e52745da7e48c",
       "deployed_mode": 420,
-      "sha256": "36a802b9e6f1fd77b9c172599a6c94eba5b42412a66c358134a93fe2a09c9691",
+      "sha256": "c4d66ac4b24486814a63492a9f314db20943723d6c248ddb2a6c801c02444458",
       "side": "claude",
       "source": "ai-parity/shared/skills/keynote/scripts/literal_keynote_bridge.py",
-      "source_digest": "2319fe3886b9f1cef4e20b72ab36c39aae8700da87f8a46987f5e3f7b422f974",
+      "source_digest": "c06df8aa3cde574bb0d6334ec1e9cce6c0fcdf203166cd26ebc00f9537856640",
       "source_mode": 420
     },
     "dot_claude/skills/keynote/scripts/literal_keynote_inventory.py": {
       "artifact": "keynote",
       "canonical": "ai-parity/shared/skills/keynote",
-      "canonical_digest": "c189bf471163a00b0ba5471be9182bda398c0cb3451316b8f07999a22a7406cd",
+      "canonical_digest": "63c4b1afc985aa270e7d231702feca8d7d77c8fa6cc5ec88db0e52745da7e48c",
       "deployed_mode": 420,
-      "sha256": "d84838a240c80f9d0bcd57c0c5ec897513b8d40f5880cb58f387c12452195336",
+      "sha256": "16c1612a8afde37c8934ff6e3ff51c4ec3ca8775b8b305323f30ea781398ee62",
       "side": "claude",
       "source": "ai-parity/shared/skills/keynote/scripts/literal_keynote_inventory.py",
-      "source_digest": "76107d698ee3826c0e97c90eb236777855524d76ff69fd4ccece2c08eb50b742",
+      "source_digest": "855685be068c583afb924a72f6ff1aa2d0be59c46a9814acbd540c50496c3ff1",
       "source_mode": 420
     },
     "dot_claude/skills/keynote/scripts/literal_keynote_layout.py": {
       "artifact": "keynote",
       "canonical": "ai-parity/shared/skills/keynote",
-      "canonical_digest": "c189bf471163a00b0ba5471be9182bda398c0cb3451316b8f07999a22a7406cd",
+      "canonical_digest": "63c4b1afc985aa270e7d231702feca8d7d77c8fa6cc5ec88db0e52745da7e48c",
       "deployed_mode": 420,
       "sha256": "c3f7e55f643d8142e975bb7a981b215b439162c710f89ffa082f321b5fa06d72",
       "side": "claude",
@@ -801,6 +1346,50 @@
       "source_digest": "c413699126b810a085c32b8a42b81ad9dfb1eefe14bb2d47929a0208b1e8a3bc",
       "source_mode": 420
     },
+    "dot_claude/skills/numbers/SKILL.md": {
+      "artifact": "numbers",
+      "canonical": "ai-parity/shared/skills/numbers",
+      "canonical_digest": "964d65cd31afecfd832e824e57519ecc2f2566573527363af00031541f04f7b3",
+      "deployed_mode": 420,
+      "sha256": "faf0966cb8c17a19929c8ead5d3c3fcee97ac3ff416fc61c2f99e45095b07c71",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/numbers/SKILL.md",
+      "source_digest": "040e657b4d38e90e9dc6afd0fc1fb708b0f6d40eec5dabd89d6591b4db044d6f",
+      "source_mode": 420
+    },
+    "dot_claude/skills/numbers/scripts/numbers_bridge.py": {
+      "artifact": "numbers",
+      "canonical": "ai-parity/shared/skills/numbers",
+      "canonical_digest": "964d65cd31afecfd832e824e57519ecc2f2566573527363af00031541f04f7b3",
+      "deployed_mode": 420,
+      "sha256": "5919d41c0cb462a5cee48c93fe59c058a81ba15a27bcb25fd626d28902e7356e",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/numbers/scripts/numbers_bridge.py",
+      "source_digest": "c061305b81afb9d2dce8976243b65f7c2dcec7dcdac6f8dfae3d546d4c9223f2",
+      "source_mode": 420
+    },
+    "dot_claude/skills/pages/SKILL.md": {
+      "artifact": "pages",
+      "canonical": "ai-parity/shared/skills/pages",
+      "canonical_digest": "9937b936a59f8a5d86b8314ab669c2bbe6292266caa17cfec0af1ef84aacd489",
+      "deployed_mode": 420,
+      "sha256": "5de9ea73c6949ecfa56d9200abca844d670ae054ebe63c6550a66f19930c26a3",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/pages/SKILL.md",
+      "source_digest": "7db720080e831738bc4511e531f2d9679854eec8438b48aa29b0266552556416",
+      "source_mode": 420
+    },
+    "dot_claude/skills/pages/scripts/pages_bridge.py": {
+      "artifact": "pages",
+      "canonical": "ai-parity/shared/skills/pages",
+      "canonical_digest": "9937b936a59f8a5d86b8314ab669c2bbe6292266caa17cfec0af1ef84aacd489",
+      "deployed_mode": 420,
+      "sha256": "70f15ab785261295a375b273f603b887dea17b7b6dbc43aaab5845028c4cee78",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/pages/scripts/pages_bridge.py",
+      "source_digest": "e3ca0a11911aa3b47028e6be208d12daaf927d6e3f96fafa483804593de84c87",
+      "source_mode": 420
+    },
     "dot_claude/skills/pdf-chunk/SKILL.md": {
       "artifact": "pdf-chunk",
       "canonical": "ai-parity/shared/skills/pdf-chunk",
@@ -900,6 +1489,127 @@
       "source_digest": "60459cc4c3a80f551b5cdc04121a54c5f94e0c22134e7d26b964877675887e6f",
       "source_mode": 420
     },
+    "dot_claude/skills/things/SKILL.md": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "c7123c8a2c6da4fe1e6c9fe226eadac36d9e60272ea05e087d2194aa49f0a57a",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/things/SKILL.md",
+      "source_digest": "44bf0c36cba3ea10afa7b37b27a8d220f630c6179334239dcceb265af52f2203",
+      "source_mode": 420
+    },
+    "dot_claude/skills/things/scripts/add_project.sh": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "dce170ce0b999f38100005967308a8f549dd859774b6f27ccbdb7bc25be4e3c7",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/things/scripts/add_project.sh",
+      "source_digest": "7391392115f1f231a80321ceff207e5170a7f4442259e0839ce14f800d0b54a8",
+      "source_mode": 420
+    },
+    "dot_claude/skills/things/scripts/add_todo.sh": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "42cbd57ae4a0e5664fd2339675d1094919f471694166f76b39223acb1de152f1",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/things/scripts/add_todo.sh",
+      "source_digest": "1e3175d15235ce8ddcfb171e584a58c7176731a8141ba5784a9102011f3b9a66",
+      "source_mode": 420
+    },
+    "dot_claude/skills/things/scripts/get_areas.sh": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "53853420ce62c94bc63d8db879375dd602c1be459a8afd21b18c23d7652db45e",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/things/scripts/get_areas.sh",
+      "source_digest": "eed505670b3de0724ce79108651816e91394ebc645c30044e19d76a40501d57c",
+      "source_mode": 420
+    },
+    "dot_claude/skills/things/scripts/get_inbox.sh": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "e4d9c46b33d59dd7b451617b22456a89a34348315a455d10864787c6aff3f90e",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/things/scripts/get_inbox.sh",
+      "source_digest": "c7cdb0d0bb45ad97bf9eec61933486638858cb8067bf65ca36c369900800e247",
+      "source_mode": 420
+    },
+    "dot_claude/skills/things/scripts/get_projects.sh": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "0914f4bd413eeb41b7992c8103f437fe45073c82fb54e4f1d2bdc212834211e9",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/things/scripts/get_projects.sh",
+      "source_digest": "1937e609d7af700fa9e05c5b13ac12b1361c4538e2a4fe873fb5a3e317c08dbc",
+      "source_mode": 420
+    },
+    "dot_claude/skills/things/scripts/get_today.sh": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "f9f86b47b6b83869d8bb895eb4b2830dd1a37036356025761b2d06c2b2cb0a5c",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/things/scripts/get_today.sh",
+      "source_digest": "62175c45110ff35be5d8bc638b1008e24b24fdc5096ab2b29a3027af31458146",
+      "source_mode": 420
+    },
+    "dot_claude/skills/things/scripts/search.sh": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "24b3f27f7566b500ea85ed21c16ce8573e4834181b77e904cb7a4911d5eba5c9",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/things/scripts/search.sh",
+      "source_digest": "557a304337d19cfe8816e9e02c411a029c445ae2d487de2723d2924df18eaee0",
+      "source_mode": 420
+    },
+    "dot_claude/skills/things/scripts/show.sh": {
+      "artifact": "things",
+      "canonical": "ai-parity/shared/skills/things",
+      "canonical_digest": "c110a53ab5b0a6cb5a844c1291ede219dd1a190f220e52353abbf4f4ee1924eb",
+      "deployed_mode": 420,
+      "sha256": "f7536c6835fa22006843c4381176b629ade767cbd37ed88fc11d43c24bba9781",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/things/scripts/show.sh",
+      "source_digest": "6799c9159a5fdcb37aca08b10f3e099bd3e4493f506e509ffc2c2e01946142ce",
+      "source_mode": 420
+    },
+    "dot_claude/skills/typescript/SKILL.md": {
+      "artifact": "typescript",
+      "canonical": "ai-parity/shared/skills/typescript",
+      "canonical_digest": "11f28cabb65114e0506a22e0970f4c550c97a91dd4af5755d4380643c580e7ab",
+      "deployed_mode": 420,
+      "sha256": "0e21802f2fabecbac328175952a8d0b2702e0254ecb1749753c5723d4b2964af",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/typescript/SKILL.md",
+      "source_digest": "be9dd27e2f579f7f42d02c3ff600e0d580b4206097747c56dc3c04fd3ebcb954",
+      "source_mode": 420
+    },
+    "dot_claude/skills/uv-launchd-jobs/SKILL.md": {
+      "artifact": "uv-launchd-jobs",
+      "canonical": "ai-parity/shared/skills/uv-launchd-jobs",
+      "canonical_digest": "d3f336b052f2c227c08f60b1ee7005e3711814f0143d07c3eab50441c34b6ff9",
+      "deployed_mode": 420,
+      "sha256": "d47fd8146b107ac11f5ec3fb3ac4b1c7d120a2f7fa5c13f7ae28144790580d41",
+      "side": "claude",
+      "source": "ai-parity/shared/skills/uv-launchd-jobs/SKILL.md",
+      "source_digest": "e1831b444b8ddfe11e27ba843dc43bf453294a3673dbf54b5ece8d9aaf5f87f8",
+      "source_mode": 420
+    },
     "dot_claude/skills/zotero/SKILL.md": {
       "artifact": "zotero",
       "canonical": "ai-parity/shared/skills/zotero",
@@ -925,9 +1635,9 @@
     "dot_codex/AGENTS.md": {
       "artifact": "global-agents",
       "deployed_mode": 420,
-      "sha256": "89de0be65cb0b9ab9af6c5032b54e6a8aded2fc413fc5616f295650f15c5be60",
+      "sha256": "2b335bd1aa77cc16aea23415b8e69db616a37cd199971c49478d268266c9dc68",
       "source": "ai-parity/contracts/AGENTS.md",
-      "source_digest": "0e2c7b4e90ebc8a9d515d30df278ba10853edcb351f671b4dfd58a878bc70ac4",
+      "source_digest": "1c5be7dd4d9826627a836923a0ec93e6a6587be7fdef7340822458c3bf7ca1be",
       "source_mode": 420
     },
     "dot_codex/agents/debugger.toml": {

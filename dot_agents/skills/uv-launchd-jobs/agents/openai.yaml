@@ -1,0 +1,4 @@
+interface:
+  display_name: "uv Launchd Jobs"
+  short_description: "Schedule uv Python scripts under launchd or cron"
+  default_prompt: "Use $uv-launchd-jobs to configure or debug a launchd or cron job for this uv Python project."

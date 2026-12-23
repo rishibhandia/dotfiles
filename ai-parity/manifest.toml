@@ -186,6 +186,126 @@ side = "codex"
 destination = "dot_agents/skills/socratic-tutor"
 mode = "tree-copy"
 
+[[shared_artifacts]]
+name = "academic-review"
+canonical = "ai-parity/shared/skills/academic-review"
+import_mode = "direct"
+
+[[shared_artifacts.targets]]
+side = "claude"
+destination = "dot_claude/skills/academic-review"
+mode = "tree-copy"
+
+[[shared_artifacts.targets]]
+side = "codex"
+destination = "dot_agents/skills/academic-review"
+mode = "tree-copy"
+
+[[shared_artifacts]]
+name = "uv-launchd-jobs"
+canonical = "ai-parity/shared/skills/uv-launchd-jobs"
+import_mode = "direct"
+
+[[shared_artifacts.targets]]
+side = "claude"
+destination = "dot_claude/skills/uv-launchd-jobs"
+mode = "tree-copy"
+
+[[shared_artifacts.targets]]
+side = "codex"
+destination = "dot_agents/skills/uv-launchd-jobs"
+mode = "tree-copy"
+
+[[shared_artifacts]]
+name = "typescript"
+canonical = "ai-parity/shared/skills/typescript"
+import_mode = "direct"
+
+[[shared_artifacts.targets]]
+side = "claude"
+destination = "dot_claude/skills/typescript"
+mode = "tree-copy"
+
+[[shared_artifacts.targets]]
+side = "codex"
+destination = "dot_agents/skills/typescript"
+mode = "tree-copy"
+
+[[shared_artifacts]]
+name = "doc-coauthoring"
+canonical = "ai-parity/shared/skills/doc-coauthoring"
+import_mode = "direct"
+
+[[shared_artifacts.targets]]
+side = "claude"
+destination = "dot_claude/skills/doc-coauthoring"
+mode = "tree-copy"
+
+[[shared_artifacts.targets]]
+side = "codex"
+destination = "dot_agents/skills/doc-coauthoring"
+mode = "tree-copy"
+
+[[shared_artifacts]]
+name = "things"
+canonical = "ai-parity/shared/skills/things"
+import_mode = "review"
+
+[[shared_artifacts.targets]]
+side = "claude"
+destination = "dot_claude/skills/things"
+mode = "tree-copy"
+
+[[shared_artifacts.targets]]
+side = "codex"
+destination = "dot_agents/skills/things"
+mode = "tree-copy"
+
+[[shared_artifacts]]
+name = "fantastical"
+canonical = "ai-parity/shared/skills/fantastical"
+import_mode = "review"
+
+[[shared_artifacts.targets]]
+side = "claude"
+destination = "dot_claude/skills/fantastical"
+mode = "tree-copy"
+
+[[shared_artifacts.targets]]
+side = "codex"
+destination = "dot_agents/skills/fantastical"
+mode = "tree-copy"
+
+[[shared_artifacts]]
+name = "pages"
+canonical = "ai-parity/shared/skills/pages"
+import_mode = "review"
+
+[[shared_artifacts.targets]]
+side = "claude"
+destination = "dot_claude/skills/pages"
+mode = "tree-copy"
+
+[[shared_artifacts.targets]]
+side = "codex"
+destination = "dot_agents/skills/pages"
+mode = "tree-copy"
+
+[[shared_artifacts]]
+name = "numbers"
+canonical = "ai-parity/shared/skills/numbers"
+import_mode = "review"
+
+[[shared_artifacts.targets]]
+side = "claude"
+destination = "dot_claude/skills/numbers"
+mode = "tree-copy"
+
+[[shared_artifacts.targets]]
+side = "codex"
+destination = "dot_agents/skills/numbers"
+mode = "tree-copy"
+
 [[artifacts]]
 name = "global-agents"
 source = "ai-parity/contracts/AGENTS.md"
@@ -300,6 +420,78 @@ source = "ai-parity/adapters/skills/socratic-tutor/agents/openai.yaml"
 destination = "dot_agents/skills/socratic-tutor/agents/openai.yaml"
 mode = "copy"
 
+[[artifacts]]
+name = "docx-codex-skill"
+source = "ai-parity/adapters/skills/docx"
+destination = "dot_agents/skills/docx"
+mode = "tree-copy"
+
+[[artifacts]]
+name = "xlsx-codex-skill"
+source = "ai-parity/adapters/skills/xlsx"
+destination = "dot_agents/skills/xlsx"
+mode = "tree-copy"
+
+[[artifacts]]
+name = "pptx-codex-skill"
+source = "ai-parity/adapters/skills/pptx"
+destination = "dot_agents/skills/pptx"
+mode = "tree-copy"
+
+[[artifacts]]
+name = "claude-history-codex-skill"
+source = "ai-parity/adapters/skills/claude-history"
+destination = "dot_agents/skills/claude-history"
+mode = "tree-copy"
+
+[[artifacts]]
+name = "academic-review-codex-interface"
+source = "ai-parity/adapters/skills/academic-review/agents/openai.yaml"
+destination = "dot_agents/skills/academic-review/agents/openai.yaml"
+mode = "copy"
+
+[[artifacts]]
+name = "uv-launchd-jobs-codex-interface"
+source = "ai-parity/adapters/skills/uv-launchd-jobs/agents/openai.yaml"
+destination = "dot_agents/skills/uv-launchd-jobs/agents/openai.yaml"
+mode = "copy"
+
+[[artifacts]]
+name = "typescript-codex-interface"
+source = "ai-parity/adapters/skills/typescript/agents/openai.yaml"
+destination = "dot_agents/skills/typescript/agents/openai.yaml"
+mode = "copy"
+
+[[artifacts]]
+name = "doc-coauthoring-codex-interface"
+source = "ai-parity/adapters/skills/doc-coauthoring/agents/openai.yaml"
+destination = "dot_agents/skills/doc-coauthoring/agents/openai.yaml"
+mode = "copy"
+
+[[artifacts]]
+name = "things-codex-interface"
+source = "ai-parity/adapters/skills/things/agents/openai.yaml"
+destination = "dot_agents/skills/things/agents/openai.yaml"
+mode = "copy"
+
+[[artifacts]]
+name = "fantastical-codex-interface"
+source = "ai-parity/adapters/skills/fantastical/agents/openai.yaml"
+destination = "dot_agents/skills/fantastical/agents/openai.yaml"
+mode = "copy"
+
+[[artifacts]]
+name = "pages-codex-interface"
+source = "ai-parity/adapters/skills/pages/agents/openai.yaml"
+destination = "dot_agents/skills/pages/agents/openai.yaml"
+mode = "copy"
+
+[[artifacts]]
+name = "numbers-codex-interface"
+source = "ai-parity/adapters/skills/numbers/agents/openai.yaml"
+destination = "dot_agents/skills/numbers/agents/openai.yaml"
+mode = "copy"
+
 [[reviews]]
 name = "global-agents-contract"
 source = "dot_claude/CLAUDE.md"
@@ -329,7 +521,7 @@ acknowledged_digest = "2d97459578a25a0a5835c2bfdb019e0160e7dd2f89da4cfd9a7a92ec7
 # intentionally unavailable to Codex until it receives an explicit review.
 [[skills]]
 name = "academic-review"
-mode = "planned"
+mode = "shared-explicit-pilot"
 [[skills]]
 name = "build-fix"
 mode = "planned"
@@ -341,10 +533,10 @@ name = "code-review"
 mode = "planned"
 [[skills]]
 name = "doc-coauthoring"
-mode = "planned"
+mode = "shared-explicit-pilot"
 [[skills]]
 name = "docx"
-mode = "planned"
+mode = "adapted-explicit-pilot"
 [[skills]]
 name = "e2e"
 mode = "planned"
@@ -353,7 +545,7 @@ name = "eval"
 mode = "planned"
 [[skills]]
 name = "fantastical"
-mode = "planned-platform-gated"
+mode = "shared-explicit-pilot"
 [[skills]]
 name = "gemini-billing-blocks"
 mode = "shared-explicit-pilot"
@@ -379,8 +571,14 @@ mode = "shared-explicit-pilot"
 name = "matlab-runner"
 mode = "adapted-explicit-pilot"
 [[skills]]
+name = "numbers"
+mode = "shared-explicit-pilot"
+[[skills]]
 name = "orchestrate"
 mode = "planned"
+[[skills]]
+name = "pages"
+mode = "shared-explicit-pilot"
 [[skills]]
 name = "pdf"
 mode = "adapted-explicit-pilot"
@@ -392,7 +590,7 @@ name = "plan"
 mode = "planned"
 [[skills]]
 name = "pptx"
-mode = "planned"
+mode = "adapted-explicit-pilot"
 [[skills]]
 name = "refactor-clean"
 mode = "planned"
@@ -425,10 +623,10 @@ name = "theme-factory"
 mode = "planned"
 [[skills]]
 name = "things"
-mode = "planned-platform-gated"
+mode = "shared-explicit-pilot"
 [[skills]]
 name = "typescript"
-mode = "planned"
+mode = "shared-explicit-pilot"
 [[skills]]
 name = "update-codemaps"
 mode = "planned"
@@ -437,13 +635,13 @@ name = "update-docs"
 mode = "planned"
 [[skills]]
 name = "uv-launchd-jobs"
-mode = "planned"
+mode = "shared-explicit-pilot"
 [[skills]]
 name = "verify"
 mode = "adapted-explicit-pilot"
 [[skills]]
 name = "xlsx"
-mode = "planned"
+mode = "adapted-explicit-pilot"
 [[skills]]
 name = "zotero"
 mode = "adapted-explicit-pilot"

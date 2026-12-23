@@ -1,0 +1,4 @@
+interface:
+  display_name: "TypeScript Patterns"
+  short_description: "TypeScript and JavaScript coding patterns"
+  default_prompt: "Use $typescript to review or write clean, immutable, validated TypeScript or JavaScript."

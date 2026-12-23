@@ -19,7 +19,20 @@ DECK_ABS="$(cd "$(dirname "$DECK")" && pwd)/$(basename "$DECK")"
 EXPORT_DIR="$(mktemp -d /tmp/kn_export.XXXXXX)"
 OUT_DIR="$(mktemp -d /tmp/kn_preview.XXXXXX)"
 
-python3 "$SCRIPT_DIR/keynote_bridge.py" export "$DECK_ABS" "$EXPORT_DIR/slides" --format images >/dev/null
+reopen_deck() {
+    osascript >/dev/null \
+        -e 'tell application "Keynote"' \
+        -e 'activate' \
+        -e "open POSIX file \"$DECK_ABS\"" \
+        -e 'end tell' || true
+}
+
+if ! EXPORT_LOG="$(python3 "$SCRIPT_DIR/keynote_bridge.py" export "$DECK_ABS" "$EXPORT_DIR/slides" --format images 2>&1)"; then
+    echo "keynote export failed: $EXPORT_LOG" >&2
+    rm -rf "$EXPORT_DIR" "$OUT_DIR"
+    reopen_deck
+    exit 1
+fi
 
 # bridge names exports <dirname>.NNN.png inside the export dir
 shopt -s nullglob
@@ -36,6 +49,7 @@ fi
 if [ "${#FILES[@]}" -eq 0 ]; then
     echo "no exported slides matched" >&2
     rm -rf "$EXPORT_DIR"
+    reopen_deck
     exit 1
 fi
 
@@ -44,12 +58,8 @@ for f in "${FILES[@]}"; do
 done
 rm -rf "$EXPORT_DIR"
 
-# export closes the deck — reopen and foreground it so the user can keep reviewing
-osascript >/dev/null \
-    -e 'tell application "Keynote"' \
-    -e 'activate' \
-    -e "open POSIX file \"$DECK_ABS\"" \
-    -e 'end tell'
+# make sure the deck is open and in front so the user can keep reviewing
+reopen_deck
 
 for f in "$OUT_DIR"/*.png; do
     echo "$f"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claude History Archive"
+  short_description: "Search archived Claude Code & Claude.ai chats, projects, memories"
+  default_prompt: "Use $claude-history to search my archived Claude conversations, project memories, Claude.ai projects, or scheduled tasks."

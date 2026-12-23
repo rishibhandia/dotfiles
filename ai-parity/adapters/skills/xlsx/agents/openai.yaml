@@ -1,0 +1,4 @@
+interface:
+  display_name: "Excel Toolkit (.xlsx)"
+  short_description: "Inspect, create, audit, and recalculate .xlsx workbooks"
+  default_prompt: "Use $xlsx to inspect, build, edit, or audit this Excel workbook."

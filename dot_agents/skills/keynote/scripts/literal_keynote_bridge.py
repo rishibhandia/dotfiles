@@ -28,6 +28,7 @@ Usage:
 import argparse
 import json
 import subprocess
+import time
 import sys
 from pathlib import Path
 from typing import Optional, List, Dict, Any
@@ -101,16 +102,28 @@ def export_presentation(
     script = f'''
 try
     tell application "Keynote"
+        set wasOpen to false
+        set targetPath to (POSIX file {applescript_string(input_abs)}) as text
+        repeat with existingDoc in documents
+            try
+                if (file of existingDoc as text) is targetPath then set wasOpen to true
+            end try
+        end repeat
         set theDoc to open POSIX file {applescript_string(input_abs)}
         export theDoc to POSIX file {applescript_string(output_abs)} as {export_format} {props}
-        close theDoc
+        if not wasOpen then close theDoc
         return "Success"
     end tell
 on error errMsg number errNum
     return "Error " & errNum & ": " & errMsg
 end try
 '''
-    success, output = run_applescript(script)
+    for attempt in range(3):
+        success, output = run_applescript(script)
+        transient = any(code in output for code in ("-1708", "-600", "-609", "-1712"))
+        if (success and output == "Success") or not transient or attempt == 2:
+            break
+        time.sleep(2)
 
     if success and output == "Success":
         return True, f"Exported to {output_path}"

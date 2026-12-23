@@ -1,0 +1,4 @@
+interface:
+  display_name: "Numbers"
+  short_description: "Create, inspect, edit, and export Apple Numbers spreadsheets"
+  default_prompt: "Use $numbers to create, inspect, edit, or export an Apple Numbers spreadsheet."

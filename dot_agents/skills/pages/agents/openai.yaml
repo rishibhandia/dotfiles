@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pages"
+  short_description: "Create, inspect, edit, and export Apple Pages documents"
+  default_prompt: "Use $pages to create, inspect, edit, or export an Apple Pages document."

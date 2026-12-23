@@ -1,0 +1,4 @@
+interface:
+  display_name: "Doc Co-Authoring"
+  short_description: "Structured workflow for co-authoring specs and docs"
+  default_prompt: "Use $doc-coauthoring to guide drafting and reader-testing this document."

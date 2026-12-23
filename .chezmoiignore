@@ -61,32 +61,44 @@ Library/LaunchAgents/com.rishi.tw-energy.plist
 {{ end }}
 
 # =============================================================================
-# macOS-only skills (require macOS apps). Some .agents/ entries don't exist
-# in dot_agents yet (parity manifest marks them "planned") — they're listed
-# ahead of time so rendering them later can't leak onto non-darwin machines.
-# keynote appears here AND in the personal block below: two independent
-# gates (needs darwin AND personal), not a duplicate.
+# macOS-only skills (require macOS apps). iWork (keynote/pages/numbers),
+# things, and fantastical appear here AND in the personal block below: two
+# independent gates (needs darwin AND personal), not duplicates.
 # =============================================================================
 {{ if ne .chezmoi.os "darwin" }}
 .claude/skills/things
 .claude/skills/fantastical
 .claude/skills/keynote
+.claude/skills/pages
+.claude/skills/numbers
 .agents/skills/things
 .agents/skills/fantastical
 .agents/skills/keynote
+.agents/skills/pages
+.agents/skills/numbers
 .claude/skills/rex-servers
 .agents/skills/rex-servers
 {{ end }}
 
 # =============================================================================
-# Personal-machine-only skills (local Zotero library, Keynote decks)
+# Personal-machine-only skills (local Zotero library, iWork suite, Things 3,
+# Fantastical, Claude history archive)
 # =============================================================================
 {{ if not .personal }}
 .config/llm/secrets.env.op
 .claude/skills/keynote
+.claude/skills/pages
+.claude/skills/numbers
+.claude/skills/things
+.claude/skills/fantastical
 .claude/skills/zotero
 .agents/skills/keynote
+.agents/skills/pages
+.agents/skills/numbers
+.agents/skills/things
+.agents/skills/fantastical
 .agents/skills/zotero
+.agents/skills/claude-history
 {{ end }}
 
 # =============================================================================

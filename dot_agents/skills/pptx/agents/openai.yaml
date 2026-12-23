@@ -1,0 +1,4 @@
+interface:
+  display_name: "PowerPoint Toolkit (.pptx)"
+  short_description: "Inspect, create, edit, and audit .pptx decks"
+  default_prompt: "Use $pptx to inspect, create, edit, or audit this PowerPoint presentation."
