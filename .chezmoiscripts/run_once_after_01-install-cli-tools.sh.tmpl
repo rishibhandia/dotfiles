@@ -68,6 +68,48 @@ else
 fi
 
 # -----------------------------------------------------------------------------
+# Google Antigravity CLI (agy)
+# https://antigravity.google/docs/getting-started
+# Default binary location: ~/.local/bin/agy
+# -----------------------------------------------------------------------------
+install_agy() {
+    info "Installing Antigravity CLI (agy, native ${HW_ARCH})..."
+    # Trust: Google (https://antigravity.google/cli/install.sh). Vendor-controlled
+    # URL, no integrity check — accepted because the alternative is manual install
+    # of a moving-target binary on every machine bootstrap.
+    if [ "$(uname -s)" = "Darwin" ]; then
+        if arch -"${HW_ARCH}" bash -c "$(curl -fsSL https://antigravity.google/cli/install.sh)"; then
+            success "Antigravity CLI (agy) installed (${HW_ARCH})"
+        else
+            warn "Antigravity CLI (agy) installation failed"
+        fi
+    else
+        if curl -fsSL https://antigravity.google/cli/install.sh | bash; then
+            success "Antigravity CLI (agy) installed"
+        else
+            warn "Antigravity CLI (agy) installation failed"
+        fi
+    fi
+}
+
+AGY_BIN="$(command -v agy 2>/dev/null || true)"
+if [ -z "$AGY_BIN" ] && [ -x "$HOME/.local/bin/agy" ]; then
+    AGY_BIN="$HOME/.local/bin/agy"
+fi
+if [ -n "$AGY_BIN" ]; then
+    AGY_ARCH="$(file -L "$AGY_BIN" 2>/dev/null | grep -oE 'arm64|x86_64' | head -1)"
+    if [ -n "$AGY_ARCH" ] && [ "$AGY_ARCH" != "$HW_ARCH" ]; then
+        warn "Antigravity CLI (agy) is ${AGY_ARCH} but this Mac is ${HW_ARCH}; forcing native reinstall"
+        rm -f "$HOME/.local/bin/agy" 2>/dev/null || true
+        install_agy
+    else
+        success "Antigravity CLI (agy) already installed (${AGY_ARCH:-arch ok})"
+    fi
+else
+    install_agy
+fi
+
+# -----------------------------------------------------------------------------
 # Shell Sage (AI-powered shell assistant)
 # https://github.com/AnswerDotAI/shell_sage
 # -----------------------------------------------------------------------------

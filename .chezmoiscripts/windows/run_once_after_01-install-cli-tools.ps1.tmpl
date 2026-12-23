@@ -81,6 +81,28 @@ if (Get-Command claude -ErrorAction SilentlyContinue) {
     }
 }
 
+# -----------------------------------------------------------------------------
+# Google Antigravity CLI (agy)
+# https://antigravity.google/docs/getting-started
+# -----------------------------------------------------------------------------
+if (Get-Command agy -ErrorAction SilentlyContinue) {
+    Write-Success "Antigravity CLI (agy) already installed"
+} else {
+    Write-Info "Installing Antigravity CLI (agy) via official installer..."
+    try {
+        # Trust: Google (https://antigravity.google/cli/install.ps1).
+        Invoke-RestMethod https://antigravity.google/cli/install.ps1 | Invoke-Expression
+        if (Get-Command agy -ErrorAction SilentlyContinue) {
+            Write-Success "Antigravity CLI (agy) installed"
+        } else {
+            Write-Warn "Antigravity CLI (agy) install finished but binary not on PATH yet (restart shell)"
+        }
+    } catch {
+        Write-Warn "Antigravity CLI (agy) installation failed: $_"
+        Write-Warn "  Manual install: irm https://antigravity.google/cli/install.ps1 | iex"
+    }
+}
+
 {{- if .portable }}
 # -----------------------------------------------------------------------------
 # uv - Fast Python package manager (portable Windows only)
